@@ -1,259 +1,185 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Анимации на JavaScript — Motion Lab</title>
-<meta name="description" content="requestAnimationFrame, Web Animations API и IntersectionObserver: как управлять анимацией из JavaScript.">
-<meta name="theme-color" content="#6435c9">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.5.0/semantic.min.css">
-<link rel="stylesheet" href="css/style.min.css">
-<script>document.documentElement.classList.add('js');</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Анимации на JavaScript | Motion Lab</title>
+  <meta name="description" content="Анимации с помощью JavaScript: requestAnimationFrame, Web Animations API и IntersectionObserver.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.5.0/semantic.min.css">
+  <link rel="stylesheet" href="css/style.min.css">
 </head>
 <body>
-<a class="skip-link" href="#main">Перейти к содержимому</a>
-<div class="progress-bar" aria-hidden="true"></div>
-<header class="site-header">
-<div class="ui container site-header__inner">
-<a class="site-header__logo" href="index.html" aria-label="Motion Lab — на главную">
-<span class="site-header__logo-mark" aria-hidden="true"></span>
-<span class="site-header__logo-text">Motion Lab<small>анимации для веба</small></span>
-</a>
-<button class="ui icon button site-header__burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
-<i class="bars icon" aria-hidden="true"></i>
-</button>
-<nav class="site-nav" id="site-nav" aria-label="Основная навигация">
-<div class="ui secondary menu site-nav__menu">
-<a class="item site-nav__link" href="index.html">Главная</a>
-<a class="item site-nav__link" href="transitions.html">Переходы</a>
-<a class="item site-nav__link" href="keyframes.html">Keyframes</a>
-<a class="active item site-nav__link" href="javascript.html" aria-current="page">JavaScript</a>
-<a class="item site-nav__link" href="gsap.html">GSAP</a>
-<a class="item site-nav__link" href="easing.html">Easing</a>
-<a class="item site-nav__link" href="performance.html">Скорость</a>
-<a class="item site-nav__link" href="comparison.html">Сравнение</a>
-<a class="item site-nav__link" href="gallery.html">Галерея</a>
-<a class="item site-nav__link" href="contacts.html">Контакты</a>
-</div>
-</nav>
-</div>
-</header>
-<div class="hero hero--page">
-<div class="hero__media">
-<picture>
-<source type="image/webp" srcset="img/javascript-480.webp 480w, img/javascript-800.webp 800w, img/javascript-1200.webp 1200w" sizes="100vw">
-<img src="img/javascript-800.jpg" srcset="img/javascript-480.jpg 480w, img/javascript-800.jpg 800w, img/javascript-1200.jpg 1200w" sizes="100vw" width="1200" height="800" alt="" fetchpriority="high" decoding="async">
-</picture>
-</div>
-<div class="ui container hero__content">
-<nav class="ui breadcrumb breadcrumb" aria-label="Хлебные крошки">
-<a class="section" href="index.html">Главная</a>
-<i class="right angle icon divider" aria-hidden="true"></i>
-<span class="active section">JavaScript</span>
-</nav>
-<h1 class="ui header hero__title">Анимации на JavaScript</h1>
-<p class="hero__lead">requestAnimationFrame, Web Animations API и IntersectionObserver — нативные инструменты без сторонних библиотек.</p>
-</div>
-</div>
-<div class="ui container page">
-<div class="ui grid page__layout">
-<main id="main" class="sixteen wide mobile sixteen wide tablet eleven wide computer column page__main">
-<section class="section js-reveal" id="why" aria-labelledby="why-title">
-<h2 class="ui header section__title" id="why-title">Когда CSS уже недостаточно</h2>
-<figure class="section__figure">
-<picture>
-<source type="image/webp" srcset="img/javascript-480.webp 480w, img/javascript-800.webp 800w, img/javascript-1200.webp 1200w" sizes="(min-width: 1200px) 760px, (min-width: 992px) 620px, calc(100vw - 32px)">
-<img src="img/javascript-800.jpg" srcset="img/javascript-480.jpg 480w, img/javascript-800.jpg 800w, img/javascript-1200.jpg 1200w" sizes="(min-width: 1200px) 760px, (min-width: 992px) 620px, calc(100vw - 32px)" width="1200" height="800" alt="Переплетающиеся синусоиды" loading="lazy" decoding="async">
-</picture>
-<figcaption class="section__caption">JavaScript даёт полный контроль над каждым кадром</figcaption>
-</figure>
-<p>CSS отлично справляется с декларативными эффектами, но некоторые задачи требуют программного управления:</p>
-<ul class="ui list">
-<li>значения зависят от ввода пользователя — положения курсора, жеста, скорости прокрутки;</li>
-<li>нужна физика: инерция, пружины, гравитация, столкновения;</li>
-<li>нужно ставить анимацию на паузу, перематывать и менять скорость «на лету»;</li>
-<li>анимируется то, что не является CSS-свойством: Canvas, WebGL, числа в тексте, SVG-пути.</li>
-</ul>
-</section>
-<section class="section js-reveal" id="raf" aria-labelledby="raf-title">
-<h2 class="ui header section__title" id="raf-title">requestAnimationFrame</h2>
-<p>Метод <code>requestAnimationFrame</code> (rAF) просит браузер вызвать функцию прямо перед следующей отрисовкой. Колбэк получает точную метку времени, по которой рассчитывается прогресс. В отличие от <code>setInterval</code>, rAF синхронизирован с частотой обновления экрана и автоматически засыпает в неактивной вкладке.</p>
-<pre class="code"><code>function animate(element, distance, duration) {
-  const start = performance.now();
+  <header class="site-header">
+    <div class="ui container">
+      <div class="site-header__top">
+        <a class="site-header__logo" href="index.html">Motion Lab</a>
+        <button class="ui inverted basic icon button site-header__toggle" type="button" aria-label="Открыть меню" aria-expanded="false">
+          <i class="bars icon"></i>
+        </button>
+      </div>
+      <nav class="site-header__nav" aria-label="Главное меню">
+        <div class="ui secondary inverted menu site-header__menu">
+          <a class="item" href="index.html">Главная</a>
+          <a class="item" href="transitions.html">Переходы</a>
+          <a class="item" href="keyframes.html">Анимации</a>
+          <a class="active item" href="javascript.html" aria-current="page">JavaScript</a>
+          <a class="item" href="gsap.html">GSAP</a>
+          <a class="item" href="comparison.html">Сравнение</a>
+          <a class="item" href="gallery.html">Галерея</a>
+          <a class="item" href="contacts.html">Контакты</a>
+        </div>
+      </nav>
+    </div>
+  </header>
 
-  function frame(now) {
-    const t = Math.min((now - start) / duration, 1);   // прогресс 0…1
-    const eased = 1 - Math.pow(1 - t, 3);              // easeOutCubic
-    element.style.transform = `translateX(${eased * distance}px)`;
-    if (t &lt; 1) requestAnimationFrame(frame);
+  <div class="ui container page">
+    <div class="ui grid">
+      <main class="sixteen wide mobile sixteen wide tablet eleven wide computer column">
+        <h1 class="ui header page__title">Анимации на JavaScript</h1>
+        <p class="page__lead">Когда возможностей CSS не хватает, анимацией можно управлять из JavaScript.</p>
+
+        <section class="content-section js-fade" id="why">
+          <h2 class="ui header">Зачем нужен JavaScript</h2>
+          <figure class="content-section__image">
+            <picture>
+              <source type="image/webp" srcset="img/javascript-480.webp 480w, img/javascript-800.webp 800w, img/javascript-1200.webp 1200w" sizes="(min-width: 992px) 700px, 100vw">
+              <img src="img/javascript-800.jpg" srcset="img/javascript-480.jpg 480w, img/javascript-800.jpg 800w, img/javascript-1200.jpg 1200w" sizes="(min-width: 992px) 700px, 100vw" width="1200" height="800" alt="Разноцветные синусоиды" loading="lazy">
+            </picture>
+            <figcaption>JavaScript позволяет управлять каждым кадром</figcaption>
+          </figure>
+          <p>CSS хорошо подходит для простых эффектов. Но иногда нужно:</p>
+          <ul class="ui list">
+            <li>поставить анимацию на паузу или запустить её назад;</li>
+            <li>менять анимацию в зависимости от действий пользователя (движение мыши, прокрутка);</li>
+            <li>анимировать то, что не является CSS-свойством, например рисунок на Canvas.</li>
+          </ul>
+        </section>
+
+        <section class="content-section js-fade" id="raf">
+          <h2 class="ui header">requestAnimationFrame</h2>
+          <p>Метод <code>requestAnimationFrame</code> вызывает функцию перед каждой перерисовкой экрана (обычно 60 раз в секунду). Это лучше, чем <code>setInterval</code>, потому что анимация синхронизирована с экраном и останавливается, когда вкладка неактивна.</p>
+          <pre class="code"><code>const box = document.querySelector('.box');
+let x = 0;
+
+function move() {
+  x += 2;
+  box.style.transform = `translateX(${x}px)`;
+  if (x &lt; 300) {
+    requestAnimationFrame(move);
   }
+}
 
-  requestAnimationFrame(frame);
-}</code></pre>
-<div class="demo" data-demo="raf">
-<h3 class="demo__title">Демо: ручная анимация на rAF</h3>
-<div class="track"><span class="track__ball"></span><span class="track__label">easeInOutCubic</span></div>
-<div class="demo__controls">
-<button class="ui violet button" type="button" data-action="run"><i class="play icon" aria-hidden="true"></i>Запустить</button>
-</div>
-<p class="demo__output" aria-live="polite">Нажмите «Запустить», чтобы посчитать кадры</p>
-</div>
-</section>
-<section class="section js-reveal" id="waapi" aria-labelledby="waapi-title">
-<h2 class="ui header section__title" id="waapi-title">Web Animations API</h2>
-<p>Web Animations API (WAAPI) — встроенный в браузер интерфейс, который объединяет мощь JavaScript-управления и производительность CSS-анимаций. Метод <code>element.animate()</code> принимает массив ключевых кадров и параметры, а возвращает объект <code>Animation</code> с методами <code>play()</code>, <code>pause()</code>, <code>reverse()</code> и промисом <code>finished</code>.</p>
-<pre class="code"><code>const animation = box.animate(
-  [
-    { transform: 'translateX(-120px) rotate(0)' },
-    { transform: 'translateX(0) rotate(180deg) scale(1.3)', offset: 0.5 },
-    { transform: 'translateX(120px) rotate(360deg)' }
-  ],
-  { duration: 2000, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' }
-);
+requestAnimationFrame(move);</code></pre>
+        </section>
 
-animation.pause();
-animation.updatePlaybackRate(2);   // ускорить в 2 раза
-await animation.finished;          // дождаться окончания (для конечных анимаций)</code></pre>
-<div class="demo" data-demo="waapi">
-<h3 class="demo__title">Демо: пульт управления WAAPI</h3>
-<div class="demo__stage"><div class="waapi-box"></div></div>
-<div class="demo__controls">
-<button class="ui violet button" type="button" data-waapi="play"><i class="play icon" aria-hidden="true"></i>Play</button>
-<button class="ui button" type="button" data-waapi="pause"><i class="pause icon" aria-hidden="true"></i>Pause</button>
-<button class="ui button" type="button" data-waapi="reverse"><i class="undo icon" aria-hidden="true"></i>Reverse</button>
-<button class="ui teal basic button" type="button" data-waapi="slower">× 0,5</button>
-<button class="ui teal basic button" type="button" data-waapi="faster">× 2</button>
-</div>
-<p class="demo__output" aria-live="polite"></p>
-</div>
-</section>
-<section class="section js-reveal" id="observer" aria-labelledby="observer-title">
-<h2 class="ui header section__title" id="observer-title">IntersectionObserver: анимация при появлении</h2>
-<p>Чтобы запускать анимацию, когда блок попадает в область видимости, не нужно слушать событие <code>scroll</code> — это дорого. <code>IntersectionObserver</code> асинхронно сообщает о пересечении элемента с окном просмотра. JavaScript лишь добавляет класс, а саму анимацию выполняет CSS.</p>
-<pre class="code"><code>const observer = new IntersectionObserver((entries) =&gt; {
+        <section class="content-section js-fade" id="waapi">
+          <h2 class="ui header">Web Animations API</h2>
+          <p>Web Animations API — встроенный в браузер способ запускать анимации из JavaScript. Метод <code>element.animate()</code> принимает ключевые кадры и настройки, а возвращает объект, у которого есть методы <code>play()</code>, <code>pause()</code>, <code>reverse()</code>.</p>
+          <pre class="code"><code>const animation = square.animate([
+  { transform: 'translateX(-100px) rotate(0deg)' },
+  { transform: 'translateX(100px) rotate(360deg)' }
+], {
+  duration: 1500,
+  iterations: Infinity,
+  direction: 'alternate'
+});
+
+animation.pause();</code></pre>
+          <div class="demo">
+            <div class="square js-waapi"></div>
+            <button class="ui violet button js-waapi-play" type="button">Старт</button>
+            <button class="ui button js-waapi-pause" type="button">Пауза</button>
+          </div>
+        </section>
+
+        <section class="content-section js-fade" id="observer">
+          <h2 class="ui header">IntersectionObserver</h2>
+          <p>Часто нужно запустить анимацию, когда блок появляется на экране при прокрутке. Для этого есть <code>IntersectionObserver</code> — он сообщает, когда элемент попал в видимую область. Это удобнее и быстрее, чем обрабатывать событие <code>scroll</code>.</p>
+          <pre class="code"><code>const observer = new IntersectionObserver((entries) =&gt; {
   entries.forEach((entry) =&gt; {
     if (entry.isIntersecting) {
-      entry.target.classList.add('is-visible');
-      observer.unobserve(entry.target);   // анимируем один раз
+      entry.target.classList.add('visible');
     }
   });
-}, { threshold: 0.4 });
+});
 
-document.querySelectorAll('.reveal').forEach((el) =&gt; observer.observe(el));</code></pre>
-<ul class="reveal-list" aria-label="Пример списка с появлением">
-<li class="reveal-list__item">1. Пользователь прокручивает страницу</li>
-<li class="reveal-list__item">2. Наблюдатель фиксирует пересечение</li>
-<li class="reveal-list__item">3. Элементу добавляется класс-модификатор</li>
-<li class="reveal-list__item">4. CSS-переход плавно показывает блок</li>
-<li class="reveal-list__item">5. Наблюдение за элементом прекращается</li>
-</ul>
-</section>
-<section class="section js-reveal" id="timers" aria-labelledby="timers-title">
-<h2 class="ui header section__title" id="timers-title">setInterval против requestAnimationFrame</h2>
-<div class="table-wrap">
-<table class="ui celled unstackable table">
-<caption>Сравнение способов организации цикла анимации</caption>
-<thead><tr><th scope="col">Критерий</th><th scope="col"><code>setInterval</code></th><th scope="col"><code>requestAnimationFrame</code></th><th scope="col">WAAPI</th></tr></thead>
-<tbody>
-<tr><th scope="row">Синхронизация с экраном</th><td class="negative">Нет</td><td class="positive">Да</td><td class="positive">Да</td></tr>
-<tr><th scope="row">Пауза в фоновой вкладке</th><td class="negative">Нет (троттлинг)</td><td class="positive">Да</td><td class="positive">Да</td></tr>
-<tr><th scope="row">Работа вне главного потока</th><td class="negative">Нет</td><td class="negative">Нет</td><td class="positive">Для transform/opacity</td></tr>
-<tr><th scope="row">Произвольная логика на кадре</th><td>Да</td><td class="positive">Да</td><td>Ограниченно</td></tr>
-</tbody>
-</table>
-</div>
-</section>
-</main>
-<aside class="sixteen wide mobile sixteen wide tablet five wide computer column page__aside" aria-label="Боковая панель">
-<div class="sidebar">
-<nav class="sidebar__block" aria-label="Содержание страницы">
-<h2 class="ui header sidebar__title"><i class="list ul icon" aria-hidden="true"></i><span class="content">На этой странице</span></h2>
-<ul class="ui list toc">
-<li class="item"><a href="#why">Когда CSS уже недостаточно</a></li>
-<li class="item"><a href="#raf">requestAnimationFrame</a></li>
-<li class="item"><a href="#waapi">Web Animations API</a></li>
-<li class="item"><a href="#observer">IntersectionObserver: анимация при появлении</a></li>
-<li class="item"><a href="#timers">setInterval против requestAnimationFrame</a></li>
-</ul>
-</nav>
-<section class="sidebar__block sidebar__block--promo">
-<h2 class="ui header sidebar__title"><i class="lightbulb outline icon" aria-hidden="true"></i><span class="content">Совет</span></h2>
-<p class="tip__text">Читайте размеры (offsetWidth, getBoundingClientRect) до записи стилей в кадре. Чередование чтения и записи вызывает layout thrashing.</p>
-</section>
-<section class="sidebar__block">
-<h2 class="ui header sidebar__title"><i class="paper plane outline icon" aria-hidden="true"></i><span class="content">Рассылка</span></h2>
-<p>Раз в месяц — подборка свежих приёмов анимации и разборы демо.</p>
-<form class="ui form subscribe-form" action="#" method="post" novalidate>
-<div class="field">
-<label for="subscribe-javascript">E-mail</label>
-<input id="subscribe-javascript" type="email" name="email" placeholder="you@example.com" autocomplete="email">
-</div>
-<button class="ui fluid violet button" type="submit">Подписаться</button>
-<div class="ui success message"><p>Готово! Письмо с подтверждением уже летит к вам.</p></div>
-</form>
-</section>
-</div>
-</aside>
-</div>
-</div>
-<footer class="site-footer">
-<div class="ui container">
-<div class="site-footer__grid">
-<div>
-<h2 class="site-footer__title">Motion Lab</h2>
-<p>Учебный справочник по анимациям и переходам в вебе: CSS transitions, @keyframes, JavaScript-анимации и библиотека GSAP. Сверстан на CSS-фреймворке Semantic UI.</p>
-<div class="site-footer__social">
-<a class="ui circular icon inverted button" href="https://github.com/FAV3R/motion-lab" target="_blank" rel="noopener" aria-label="GitHub"><i class="github icon" aria-hidden="true"></i></a>
-<a class="ui circular icon inverted button" href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram"><i class="telegram plane icon" aria-hidden="true"></i></a>
-<a class="ui circular icon inverted button" href="https://vk.com/" target="_blank" rel="noopener" aria-label="ВКонтакте"><i class="vk icon" aria-hidden="true"></i></a>
-</div>
-</div>
-<nav aria-label="Разделы сайта">
-<h2 class="site-footer__title">Разделы</h2>
-<ul class="site-footer__list">
-<li><a href="transitions.html">Переходы</a></li>
-<li><a href="keyframes.html">Keyframes</a></li>
-<li><a href="javascript.html">JavaScript</a></li>
-<li><a href="gsap.html">GSAP</a></li>
-<li><a href="easing.html">Easing</a></li>
-<li><a href="performance.html">Скорость</a></li>
-<li><a href="comparison.html">Сравнение</a></li>
-<li><a href="gallery.html">Галерея</a></li>
-</ul>
-</nav>
-<div>
-<h2 class="site-footer__title">Документация</h2>
-<ul class="site-footer__list">
-<li><a href="https://developer.mozilla.org/ru/docs/Web/CSS/CSS_transitions" target="_blank" rel="noopener">MDN: CSS transitions</a></li>
-<li><a href="https://developer.mozilla.org/ru/docs/Web/CSS/CSS_animations" target="_blank" rel="noopener">MDN: CSS animations</a></li>
-<li><a href="https://gsap.com/docs/v3/" target="_blank" rel="noopener">GSAP Docs</a></li>
-<li><a href="https://semantic-ui.com/" target="_blank" rel="noopener">Semantic UI</a></li>
-</ul>
-</div>
-<div>
-<h2 class="site-footer__title">Контакты</h2>
-<address>
-<ul class="site-footer__list">
-<li><i class="envelope outline icon" aria-hidden="true"></i><a href="mailto:motionlab@example.com">motionlab@example.com</a></li>
-<li><i class="phone icon" aria-hidden="true"></i><a href="tel:+70000000000">+7 (000) 000-00-00</a></li>
-<li><i class="map marker alternate icon" aria-hidden="true"></i>Учебный проект, 2026</li>
-</ul>
-</address>
-</div>
-</div>
-<div class="site-footer__bottom">
-<p>&copy; 2026 Motion Lab. Автор: Гоглев Игорь Олегович, группа 335. Все иллюстрации созданы для проекта. Тексты распространяются по лицензии CC BY 4.0.</p>
-</div>
-</div>
-</footer>
-<button class="ui circular violet icon button to-top" type="button" aria-label="Наверх"><i class="arrow up icon" aria-hidden="true"></i></button>
+document.querySelectorAll('.card').forEach((card) =&gt; observer.observe(card));</code></pre>
+        </section>
+      </main>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.5.0/semantic.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="js/main.min.js"></script>
+      <aside class="sixteen wide mobile sixteen wide tablet five wide computer column">
+        <div class="sidebar">
+          <div class="ui segment sidebar__block">
+            <h2 class="ui small header">Содержание</h2>
+            <div class="ui link list">
+              <a class="item" href="#why">Зачем нужен JavaScript</a>
+              <a class="item" href="#raf">requestAnimationFrame</a>
+              <a class="item" href="#waapi">Web Animations API</a>
+              <a class="item" href="#observer">IntersectionObserver</a>
+            </div>
+          </div>
+          <div class="ui segment sidebar__block">
+            <h2 class="ui small header">Полезные ссылки</h2>
+            <div class="ui bulleted link list">
+              <a class="item" href="https://developer.mozilla.org/ru/docs/Web/CSS/CSS_transitions">MDN: CSS-переходы</a>
+              <a class="item" href="https://developer.mozilla.org/ru/docs/Web/CSS/CSS_animations">MDN: CSS-анимации</a>
+              <a class="item" href="https://gsap.com/docs/v3/">Документация GSAP</a>
+              <a class="item" href="https://semantic-ui.com/">Semantic UI</a>
+            </div>
+          </div>
+          <div class="ui segment sidebar__block">
+            <h2 class="ui small header">Подписка на новости</h2>
+            <p>Оставьте e-mail, и я пришлю, когда на сайте появятся новые примеры.</p>
+            <form class="ui form subscribe-form" action="#" method="post" novalidate>
+              <div class="field">
+                <label for="subscribe-email">E-mail</label>
+                <input type="email" id="subscribe-email" name="email" placeholder="example@mail.ru">
+              </div>
+              <button class="ui violet fluid button" type="submit">Подписаться</button>
+              <div class="ui success message">Спасибо за подписку!</div>
+              <div class="ui error message"></div>
+            </form>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="ui inverted vertical segment site-footer">
+    <div class="ui container">
+      <div class="ui stackable inverted divided three column grid">
+        <div class="column">
+          <h2 class="ui inverted small header">О проекте</h2>
+          <p>Учебный сайт про анимации и переходы в веб-разработке. Сделан на CSS-фреймворке Semantic UI с использованием библиотеки GSAP.</p>
+        </div>
+        <div class="column">
+          <h2 class="ui inverted small header">Разделы</h2>
+          <div class="ui inverted link list">
+            <a class="item" href="transitions.html">Переходы</a>
+            <a class="item" href="keyframes.html">Анимации</a>
+            <a class="item" href="javascript.html">JavaScript</a>
+            <a class="item" href="gsap.html">GSAP</a>
+            <a class="item" href="comparison.html">Сравнение</a>
+            <a class="item" href="gallery.html">Галерея</a>
+          </div>
+        </div>
+        <div class="column">
+          <h2 class="ui inverted small header">Контакты</h2>
+          <div class="ui inverted list">
+            <div class="item"><i class="mail icon"></i><div class="content"><a href="mailto:motionlab@example.com">motionlab@example.com</a></div></div>
+            <div class="item"><i class="github icon"></i><div class="content"><a href="https://github.com/FAV3R/motion-lab">github.com/FAV3R</a></div></div>
+          </div>
+        </div>
+      </div>
+      <p class="site-footer__copy">&copy; 2026 Гоглев Игорь Олегович, группа 335. Учебный проект.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.5.0/semantic.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="js/main.min.js"></script>
 </body>
 </html>

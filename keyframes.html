@@ -1,262 +1,198 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CSS @keyframes — Motion Lab</title>
-<meta name="description" content="Ключевые кадры в CSS: свойства animation, fill-mode, steps(), scroll-driven анимации и галерея демо.">
-<meta name="theme-color" content="#6435c9">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.5.0/semantic.min.css">
-<link rel="stylesheet" href="css/style.min.css">
-<script>document.documentElement.classList.add('js');</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS-анимации | Motion Lab</title>
+  <meta name="description" content="CSS-анимации с помощью @keyframes: синтаксис, свойства animation и примеры.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.5.0/semantic.min.css">
+  <link rel="stylesheet" href="css/style.min.css">
 </head>
 <body>
-<a class="skip-link" href="#main">Перейти к содержимому</a>
-<div class="progress-bar" aria-hidden="true"></div>
-<header class="site-header">
-<div class="ui container site-header__inner">
-<a class="site-header__logo" href="index.html" aria-label="Motion Lab — на главную">
-<span class="site-header__logo-mark" aria-hidden="true"></span>
-<span class="site-header__logo-text">Motion Lab<small>анимации для веба</small></span>
-</a>
-<button class="ui icon button site-header__burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
-<i class="bars icon" aria-hidden="true"></i>
-</button>
-<nav class="site-nav" id="site-nav" aria-label="Основная навигация">
-<div class="ui secondary menu site-nav__menu">
-<a class="item site-nav__link" href="index.html">Главная</a>
-<a class="item site-nav__link" href="transitions.html">Переходы</a>
-<a class="active item site-nav__link" href="keyframes.html" aria-current="page">Keyframes</a>
-<a class="item site-nav__link" href="javascript.html">JavaScript</a>
-<a class="item site-nav__link" href="gsap.html">GSAP</a>
-<a class="item site-nav__link" href="easing.html">Easing</a>
-<a class="item site-nav__link" href="performance.html">Скорость</a>
-<a class="item site-nav__link" href="comparison.html">Сравнение</a>
-<a class="item site-nav__link" href="gallery.html">Галерея</a>
-<a class="item site-nav__link" href="contacts.html">Контакты</a>
-</div>
-</nav>
-</div>
-</header>
-<div class="hero hero--page">
-<div class="hero__media">
-<picture>
-<source type="image/webp" srcset="img/keyframes-480.webp 480w, img/keyframes-800.webp 800w, img/keyframes-1200.webp 1200w" sizes="100vw">
-<img src="img/keyframes-800.jpg" srcset="img/keyframes-480.jpg 480w, img/keyframes-800.jpg 800w, img/keyframes-1200.jpg 1200w" sizes="100vw" width="1200" height="800" alt="" fetchpriority="high" decoding="async">
-</picture>
-</div>
-<div class="ui container hero__content">
-<nav class="ui breadcrumb breadcrumb" aria-label="Хлебные крошки">
-<a class="section" href="index.html">Главная</a>
-<i class="right angle icon divider" aria-hidden="true"></i>
-<span class="active section">Keyframes</span>
-</nav>
-<h1 class="ui header hero__title">CSS-анимации и @keyframes</h1>
-<p class="hero__lead">Многошаговые, повторяющиеся и бесконечные анимации, описанные декларативно — средствами чистого CSS.</p>
-</div>
-</div>
-<div class="ui container page">
-<div class="ui grid page__layout">
-<main id="main" class="sixteen wide mobile sixteen wide tablet eleven wide computer column page__main">
-<section class="section js-reveal" id="syntax" aria-labelledby="syntax-title">
-<h2 class="ui header section__title" id="syntax-title">Синтаксис @keyframes</h2>
-<figure class="section__figure">
-<picture>
-<source type="image/webp" srcset="img/keyframes-480.webp 480w, img/keyframes-800.webp 800w, img/keyframes-1200.webp 1200w" sizes="(min-width: 1200px) 760px, (min-width: 992px) 620px, calc(100vw - 32px)">
-<img src="img/keyframes-800.jpg" srcset="img/keyframes-480.jpg 480w, img/keyframes-800.jpg 800w, img/keyframes-1200.jpg 1200w" sizes="(min-width: 1200px) 760px, (min-width: 992px) 620px, calc(100vw - 32px)" width="1200" height="800" alt="Кадры киноплёнки с прыгающим мячом" loading="lazy" decoding="async">
-</picture>
-<figcaption class="section__caption">Ключевые кадры задают состояние элемента в определённые моменты времени</figcaption>
-</figure>
-<p>Если переход описывает путь из точки A в точку B, то <code>@keyframes</code> позволяет задать сколько угодно промежуточных точек. Анимация объявляется один раз по имени, а затем подключается к любым элементам через свойство <code>animation</code>.</p>
-<pre class="code"><code>@keyframes pulse {
-  0%   { transform: scale(1);   opacity: 1; }
-  50%  { transform: scale(1.2); opacity: 0.6; }
-  100% { transform: scale(1);   opacity: 1; }
+  <header class="site-header">
+    <div class="ui container">
+      <div class="site-header__top">
+        <a class="site-header__logo" href="index.html">Motion Lab</a>
+        <button class="ui inverted basic icon button site-header__toggle" type="button" aria-label="Открыть меню" aria-expanded="false">
+          <i class="bars icon"></i>
+        </button>
+      </div>
+      <nav class="site-header__nav" aria-label="Главное меню">
+        <div class="ui secondary inverted menu site-header__menu">
+          <a class="item" href="index.html">Главная</a>
+          <a class="item" href="transitions.html">Переходы</a>
+          <a class="active item" href="keyframes.html" aria-current="page">Анимации</a>
+          <a class="item" href="javascript.html">JavaScript</a>
+          <a class="item" href="gsap.html">GSAP</a>
+          <a class="item" href="comparison.html">Сравнение</a>
+          <a class="item" href="gallery.html">Галерея</a>
+          <a class="item" href="contacts.html">Контакты</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <div class="ui container page">
+    <div class="ui grid">
+      <main class="sixteen wide mobile sixteen wide tablet eleven wide computer column">
+        <h1 class="ui header page__title">CSS-анимации</h1>
+        <p class="page__lead">С помощью правила @keyframes можно делать сложные и бесконечные анимации без JavaScript.</p>
+
+        <section class="content-section js-fade" id="what">
+          <h2 class="ui header">Что такое @keyframes</h2>
+          <figure class="content-section__image">
+            <picture>
+              <source type="image/webp" srcset="img/keyframes-480.webp 480w, img/keyframes-800.webp 800w, img/keyframes-1200.webp 1200w" sizes="(min-width: 992px) 700px, 100vw">
+              <img src="img/keyframes-800.jpg" srcset="img/keyframes-480.jpg 480w, img/keyframes-800.jpg 800w, img/keyframes-1200.jpg 1200w" sizes="(min-width: 992px) 700px, 100vw" width="1200" height="800" alt="Кадры плёнки с прыгающим мячом" loading="lazy">
+            </picture>
+            <figcaption>Ключевые кадры анимации</figcaption>
+          </figure>
+          <p>В отличие от перехода, анимация на <code>@keyframes</code> может состоять из многих шагов (ключевых кадров), повторяться бесконечно и запускаться сама, без наведения мыши.</p>
+          <p>Сначала анимацию описывают через <code>@keyframes</code> и дают ей имя, а потом подключают к элементу свойством <code>animation</code>.</p>
+        </section>
+
+        <section class="content-section js-fade" id="syntax">
+          <h2 class="ui header">Синтаксис</h2>
+          <pre class="code"><code>@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.3);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
-.badge {
-<span class="code__comment">  /* имя | длительность | плавность | задержка | повторы | направление */</span>
-  animation: pulse 1.4s ease-in-out 0s infinite alternate;
+.circle {
+  animation: pulse 1.5s ease-in-out infinite;
 }</code></pre>
-</section>
-<section class="section js-reveal" id="properties" aria-labelledby="properties-title">
-<h2 class="ui header section__title" id="properties-title">Свойства animation</h2>
-<div class="table-wrap">
-<table class="ui celled striped unstackable table">
-<caption>Подсвойства animation</caption>
-<thead><tr><th scope="col">Свойство</th><th scope="col">Назначение</th><th scope="col">Типичные значения</th></tr></thead>
-<tbody>
-<tr><th scope="row"><code>animation-name</code></th><td>Имя блока @keyframes</td><td><code>pulse</code>, <code>none</code></td></tr>
-<tr><th scope="row"><code>animation-duration</code></th><td>Длительность одного цикла</td><td><code>1s</code>, <code>400ms</code></td></tr>
-<tr><th scope="row"><code>animation-timing-function</code></th><td>Плавность внутри каждого отрезка между кадрами</td><td><code>ease</code>, <code>steps(8)</code></td></tr>
-<tr><th scope="row"><code>animation-delay</code></th><td>Задержка старта (может быть отрицательной)</td><td><code>0.2s</code>, <code>-0.5s</code></td></tr>
-<tr><th scope="row"><code>animation-iteration-count</code></th><td>Количество повторов</td><td><code>3</code>, <code>infinite</code></td></tr>
-<tr><th scope="row"><code>animation-direction</code></th><td>Направление проигрывания</td><td><code>normal</code>, <code>reverse</code>, <code>alternate</code></td></tr>
-<tr><th scope="row"><code>animation-fill-mode</code></th><td>Стили до начала и после окончания</td><td><code>none</code>, <code>forwards</code>, <code>both</code></td></tr>
-<tr><th scope="row"><code>animation-play-state</code></th><td>Пауза и продолжение</td><td><code>running</code>, <code>paused</code></td></tr>
-</tbody>
-</table>
-</div>
-</section>
-<section class="section js-reveal" id="demo" aria-labelledby="demo-title">
-<h2 class="ui header section__title" id="demo-title">Галерея keyframe-анимаций</h2>
-<p>Все эффекты ниже сделаны на чистом CSS. Кнопка «Пауза» переключает <code>animation-play-state</code> через один класс-модификатор на контейнере.</p>
-<div class="demo" data-demo="keyframes">
-<div class="demo__stage">
-<div class="kf-demo">
-<div class="kf-demo__cell"><div class="kf-spinner"></div>Спиннер</div>
-<div class="kf-demo__cell"><div class="kf-pulse"></div>Пульс</div>
-<div class="kf-demo__cell"><div class="kf-bounce"></div>Прыжок</div>
-<div class="kf-demo__cell"><div class="kf-typing">Hello, motion!</div>Печать steps()</div>
-<div class="kf-demo__cell"><div class="kf-steps"><span class="kf-steps__dot"></span><span class="kf-steps__dot"></span><span class="kf-steps__dot"></span><span class="kf-steps__dot"></span></div>Загрузка с delay</div>
-<div class="kf-demo__cell"><div class="kf-gradient"></div>Градиент</div>
-</div>
-</div>
-<div class="demo__controls">
-<button class="ui violet button" type="button" data-action="pause"><i class="pause icon" aria-hidden="true"></i> Пауза</button>
-</div>
-</div>
-</section>
-<section class="section js-reveal" id="fill-mode" aria-labelledby="fill-mode-title">
-<h2 class="ui header section__title" id="fill-mode-title">animation-fill-mode на практике</h2>
-<p>Самое непонятное свойство для новичков. Оно определяет, какие стили действуют на элемент <em>вне</em> времени проигрывания анимации:</p>
-<ul class="ui list">
-<li><code>none</code> — до и после анимации действуют обычные стили элемента;</li>
-<li><code>forwards</code> — после окончания элемент «застывает» в последнем кадре;</li>
-<li><code>backwards</code> — во время задержки элемент уже принимает стили первого кадра (важно для появления с <code>animation-delay</code>);</li>
-<li><code>both</code> — комбинация двух предыдущих, чаще всего именно то, что нужно.</li>
-</ul>
-<pre class="code"><code>.card {
-<span class="code__comment">  /* без backwards карточка мигнёт в видимом состоянии перед стартом */</span>
-  animation: fade-up 0.6s ease-out 0.3s both;
-}
+        </section>
 
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: none; }
-}</code></pre>
-</section>
-<section class="section js-reveal" id="steps" aria-labelledby="steps-title">
-<h2 class="ui header section__title" id="steps-title">Функция steps() и спрайты</h2>
-<p>Функция <code>steps(n)</code> разбивает анимацию на <em>n</em> равных скачков без плавности. Это идеальный инструмент для покадровой анимации из спрайт-листа, эффекта печатной машинки или тикающих часов.</p>
-<pre class="code"><code>.sprite {
-  width: 64px;
-  height: 64px;
-  background: url("runner.png") 0 0 / 512px 64px;
-  animation: run 0.8s steps(8) infinite;
-}
+        <section class="content-section js-fade" id="properties">
+          <h2 class="ui header">Свойства animation</h2>
+          <ul class="ui list">
+            <li><code>animation-name</code> — имя анимации из <code>@keyframes</code>;</li>
+            <li><code>animation-duration</code> — длительность одного повтора;</li>
+            <li><code>animation-timing-function</code> — функция плавности;</li>
+            <li><code>animation-delay</code> — задержка;</li>
+            <li><code>animation-iteration-count</code> — сколько раз повторить (<code>infinite</code> — бесконечно);</li>
+            <li><code>animation-direction</code> — направление (<code>alternate</code> — туда и обратно);</li>
+            <li><code>animation-fill-mode</code> — какие стили оставить после окончания;</li>
+            <li><code>animation-play-state</code> — пауза или воспроизведение.</li>
+          </ul>
+        </section>
 
-@keyframes run {
-  to { background-position: -512px 0; }
-}</code></pre>
-</section>
-<section class="section js-reveal" id="scroll-driven" aria-labelledby="scroll-driven-title">
-<h2 class="ui header section__title" id="scroll-driven-title">Анимации, привязанные к прокрутке</h2>
-<p>Новая спецификация Scroll-driven Animations позволяет связать прогресс CSS-анимации с прокруткой страницы — без JavaScript. Свойство <code>animation-timeline</code> принимает функции <code>scroll()</code> и <code>view()</code>.</p>
-<pre class="code"><code>.reading-progress {
-  transform-origin: 0 50%;
-  animation: grow linear;
-  animation-timeline: scroll(root);
-}
+        <section class="content-section js-fade" id="demo">
+          <h2 class="ui header">Примеры</h2>
+          <p>Все три примера сделаны только на CSS. Кнопка «Пауза» меняет <code>animation-play-state</code>.</p>
+          <div class="demo">
+            <div class="demo__row">
+              <div>
+                <div class="spinner"></div>
+                <span class="demo__label">загрузка</span>
+              </div>
+              <div>
+                <div class="pulse"></div>
+                <span class="demo__label">пульс</span>
+              </div>
+              <div>
+                <div class="ball"></div>
+                <span class="demo__label">прыжок</span>
+              </div>
+            </div>
+            <button class="ui violet button js-pause-demo" type="button">Пауза</button>
+          </div>
+        </section>
 
-@keyframes grow {
-  from { transform: scaleX(0); }
-  to   { transform: scaleX(1); }
-}</code></pre>
-<div class="ui info message note"><p>На момент написания технология поддерживается в Chromium-браузерах и Safari 26; в Firefox — за флагом. Для кроссбраузерности используйте прогрессивное улучшение через <code>@supports (animation-timeline: scroll())</code> или GSAP ScrollTrigger.</p></div>
-</section>
-</main>
-<aside class="sixteen wide mobile sixteen wide tablet five wide computer column page__aside" aria-label="Боковая панель">
-<div class="sidebar">
-<nav class="sidebar__block" aria-label="Содержание страницы">
-<h2 class="ui header sidebar__title"><i class="list ul icon" aria-hidden="true"></i><span class="content">На этой странице</span></h2>
-<ul class="ui list toc">
-<li class="item"><a href="#syntax">Синтаксис @keyframes</a></li>
-<li class="item"><a href="#properties">Свойства animation</a></li>
-<li class="item"><a href="#demo">Галерея keyframe-анимаций</a></li>
-<li class="item"><a href="#fill-mode">animation-fill-mode на практике</a></li>
-<li class="item"><a href="#steps">Функция steps() и спрайты</a></li>
-<li class="item"><a href="#scroll-driven">Анимации, привязанные к прокрутке</a></li>
-</ul>
-</nav>
-<section class="sidebar__block sidebar__block--promo">
-<h2 class="ui header sidebar__title"><i class="lightbulb outline icon" aria-hidden="true"></i><span class="content">Совет</span></h2>
-<p class="tip__text">Отрицательный animation-delay запускает анимацию «с середины». Так легко рассинхронизировать одинаковые элементы, например точки лоадера.</p>
-</section>
-<section class="sidebar__block">
-<h2 class="ui header sidebar__title"><i class="paper plane outline icon" aria-hidden="true"></i><span class="content">Рассылка</span></h2>
-<p>Раз в месяц — подборка свежих приёмов анимации и разборы демо.</p>
-<form class="ui form subscribe-form" action="#" method="post" novalidate>
-<div class="field">
-<label for="subscribe-keyframes">E-mail</label>
-<input id="subscribe-keyframes" type="email" name="email" placeholder="you@example.com" autocomplete="email">
-</div>
-<button class="ui fluid violet button" type="submit">Подписаться</button>
-<div class="ui success message"><p>Готово! Письмо с подтверждением уже летит к вам.</p></div>
-</form>
-</section>
-</div>
-</aside>
-</div>
-</div>
-<footer class="site-footer">
-<div class="ui container">
-<div class="site-footer__grid">
-<div>
-<h2 class="site-footer__title">Motion Lab</h2>
-<p>Учебный справочник по анимациям и переходам в вебе: CSS transitions, @keyframes, JavaScript-анимации и библиотека GSAP. Сверстан на CSS-фреймворке Semantic UI.</p>
-<div class="site-footer__social">
-<a class="ui circular icon inverted button" href="https://github.com/FAV3R/motion-lab" target="_blank" rel="noopener" aria-label="GitHub"><i class="github icon" aria-hidden="true"></i></a>
-<a class="ui circular icon inverted button" href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram"><i class="telegram plane icon" aria-hidden="true"></i></a>
-<a class="ui circular icon inverted button" href="https://vk.com/" target="_blank" rel="noopener" aria-label="ВКонтакте"><i class="vk icon" aria-hidden="true"></i></a>
-</div>
-</div>
-<nav aria-label="Разделы сайта">
-<h2 class="site-footer__title">Разделы</h2>
-<ul class="site-footer__list">
-<li><a href="transitions.html">Переходы</a></li>
-<li><a href="keyframes.html">Keyframes</a></li>
-<li><a href="javascript.html">JavaScript</a></li>
-<li><a href="gsap.html">GSAP</a></li>
-<li><a href="easing.html">Easing</a></li>
-<li><a href="performance.html">Скорость</a></li>
-<li><a href="comparison.html">Сравнение</a></li>
-<li><a href="gallery.html">Галерея</a></li>
-</ul>
-</nav>
-<div>
-<h2 class="site-footer__title">Документация</h2>
-<ul class="site-footer__list">
-<li><a href="https://developer.mozilla.org/ru/docs/Web/CSS/CSS_transitions" target="_blank" rel="noopener">MDN: CSS transitions</a></li>
-<li><a href="https://developer.mozilla.org/ru/docs/Web/CSS/CSS_animations" target="_blank" rel="noopener">MDN: CSS animations</a></li>
-<li><a href="https://gsap.com/docs/v3/" target="_blank" rel="noopener">GSAP Docs</a></li>
-<li><a href="https://semantic-ui.com/" target="_blank" rel="noopener">Semantic UI</a></li>
-</ul>
-</div>
-<div>
-<h2 class="site-footer__title">Контакты</h2>
-<address>
-<ul class="site-footer__list">
-<li><i class="envelope outline icon" aria-hidden="true"></i><a href="mailto:motionlab@example.com">motionlab@example.com</a></li>
-<li><i class="phone icon" aria-hidden="true"></i><a href="tel:+70000000000">+7 (000) 000-00-00</a></li>
-<li><i class="map marker alternate icon" aria-hidden="true"></i>Учебный проект, 2026</li>
-</ul>
-</address>
-</div>
-</div>
-<div class="site-footer__bottom">
-<p>&copy; 2026 Motion Lab. Автор: Гоглев Игорь Олегович, группа 335. Все иллюстрации созданы для проекта. Тексты распространяются по лицензии CC BY 4.0.</p>
-</div>
-</div>
-</footer>
-<button class="ui circular violet icon button to-top" type="button" aria-label="Наверх"><i class="arrow up icon" aria-hidden="true"></i></button>
+        <section class="content-section js-fade" id="fill-mode">
+          <h2 class="ui header">animation-fill-mode</h2>
+          <p>Это свойство часто вызывает вопросы. Оно отвечает за то, как выглядит элемент до начала и после конца анимации:</p>
+          <ul class="ui list">
+            <li><code>none</code> — после анимации элемент возвращается к обычным стилям;</li>
+            <li><code>forwards</code> — остаётся в последнем кадре;</li>
+            <li><code>backwards</code> — во время задержки уже принимает стили первого кадра;</li>
+            <li><code>both</code> — сразу оба варианта.</li>
+          </ul>
+          <p>Например, для плавного появления блока при загрузке страницы обычно пишут <code>animation: fade-in 0.5s ease-out both;</code>.</p>
+        </section>
+      </main>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.5.0/semantic.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="js/main.min.js"></script>
+      <aside class="sixteen wide mobile sixteen wide tablet five wide computer column">
+        <div class="sidebar">
+          <div class="ui segment sidebar__block">
+            <h2 class="ui small header">Содержание</h2>
+            <div class="ui link list">
+              <a class="item" href="#what">Что такое @keyframes</a>
+              <a class="item" href="#syntax">Синтаксис</a>
+              <a class="item" href="#properties">Свойства animation</a>
+              <a class="item" href="#demo">Примеры</a>
+              <a class="item" href="#fill-mode">animation-fill-mode</a>
+            </div>
+          </div>
+          <div class="ui segment sidebar__block">
+            <h2 class="ui small header">Полезные ссылки</h2>
+            <div class="ui bulleted link list">
+              <a class="item" href="https://developer.mozilla.org/ru/docs/Web/CSS/CSS_transitions">MDN: CSS-переходы</a>
+              <a class="item" href="https://developer.mozilla.org/ru/docs/Web/CSS/CSS_animations">MDN: CSS-анимации</a>
+              <a class="item" href="https://gsap.com/docs/v3/">Документация GSAP</a>
+              <a class="item" href="https://semantic-ui.com/">Semantic UI</a>
+            </div>
+          </div>
+          <div class="ui segment sidebar__block">
+            <h2 class="ui small header">Подписка на новости</h2>
+            <p>Оставьте e-mail, и я пришлю, когда на сайте появятся новые примеры.</p>
+            <form class="ui form subscribe-form" action="#" method="post" novalidate>
+              <div class="field">
+                <label for="subscribe-email">E-mail</label>
+                <input type="email" id="subscribe-email" name="email" placeholder="example@mail.ru">
+              </div>
+              <button class="ui violet fluid button" type="submit">Подписаться</button>
+              <div class="ui success message">Спасибо за подписку!</div>
+              <div class="ui error message"></div>
+            </form>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="ui inverted vertical segment site-footer">
+    <div class="ui container">
+      <div class="ui stackable inverted divided three column grid">
+        <div class="column">
+          <h2 class="ui inverted small header">О проекте</h2>
+          <p>Учебный сайт про анимации и переходы в веб-разработке. Сделан на CSS-фреймворке Semantic UI с использованием библиотеки GSAP.</p>
+        </div>
+        <div class="column">
+          <h2 class="ui inverted small header">Разделы</h2>
+          <div class="ui inverted link list">
+            <a class="item" href="transitions.html">Переходы</a>
+            <a class="item" href="keyframes.html">Анимации</a>
+            <a class="item" href="javascript.html">JavaScript</a>
+            <a class="item" href="gsap.html">GSAP</a>
+            <a class="item" href="comparison.html">Сравнение</a>
+            <a class="item" href="gallery.html">Галерея</a>
+          </div>
+        </div>
+        <div class="column">
+          <h2 class="ui inverted small header">Контакты</h2>
+          <div class="ui inverted list">
+            <div class="item"><i class="mail icon"></i><div class="content"><a href="mailto:motionlab@example.com">motionlab@example.com</a></div></div>
+            <div class="item"><i class="github icon"></i><div class="content"><a href="https://github.com/FAV3R/motion-lab">github.com/FAV3R</a></div></div>
+          </div>
+        </div>
+      </div>
+      <p class="site-footer__copy">&copy; 2026 Гоглев Игорь Олегович, группа 335. Учебный проект.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.5.0/semantic.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="js/main.min.js"></script>
 </body>
 </html>

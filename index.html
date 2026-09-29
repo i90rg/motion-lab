@@ -1,334 +1,231 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Анимации и переходы в вебе — Motion Lab</title>
-<meta name="description" content="Учебный справочник по веб-анимации: CSS transitions, @keyframes, JavaScript и GSAP с живыми примерами.">
-<meta name="theme-color" content="#6435c9">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.5.0/semantic.min.css">
-<link rel="stylesheet" href="css/style.min.css">
-<script>document.documentElement.classList.add('js');</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Анимации и переходы в вебе | Motion Lab</title>
+  <meta name="description" content="Учебный сайт об анимациях в веб-разработке: CSS-переходы, @keyframes, JavaScript и GSAP.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.5.0/semantic.min.css">
+  <link rel="stylesheet" href="css/style.min.css">
 </head>
 <body>
-<a class="skip-link" href="#main">Перейти к содержимому</a>
-<div class="progress-bar" aria-hidden="true"></div>
-<header class="site-header">
-<div class="ui container site-header__inner">
-<a class="site-header__logo" href="index.html" aria-label="Motion Lab — на главную">
-<span class="site-header__logo-mark" aria-hidden="true"></span>
-<span class="site-header__logo-text">Motion Lab<small>анимации для веба</small></span>
-</a>
-<button class="ui icon button site-header__burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
-<i class="bars icon" aria-hidden="true"></i>
-</button>
-<nav class="site-nav" id="site-nav" aria-label="Основная навигация">
-<div class="ui secondary menu site-nav__menu">
-<a class="active item site-nav__link" href="index.html" aria-current="page">Главная</a>
-<a class="item site-nav__link" href="transitions.html">Переходы</a>
-<a class="item site-nav__link" href="keyframes.html">Keyframes</a>
-<a class="item site-nav__link" href="javascript.html">JavaScript</a>
-<a class="item site-nav__link" href="gsap.html">GSAP</a>
-<a class="item site-nav__link" href="easing.html">Easing</a>
-<a class="item site-nav__link" href="performance.html">Скорость</a>
-<a class="item site-nav__link" href="comparison.html">Сравнение</a>
-<a class="item site-nav__link" href="gallery.html">Галерея</a>
-<a class="item site-nav__link" href="contacts.html">Контакты</a>
-</div>
-</nav>
-</div>
-</header>
-<div class="hero">
-<div class="hero__media">
-<picture>
-<source type="image/webp" srcset="img/hero-480.webp 480w, img/hero-800.webp 800w, img/hero-1200.webp 1200w" sizes="100vw">
-<img src="img/hero-800.jpg" srcset="img/hero-480.jpg 480w, img/hero-800.jpg 800w, img/hero-1200.jpg 1200w" sizes="100vw" width="1200" height="800" alt="" fetchpriority="high" decoding="async">
-</picture>
-</div>
-<div class="ui container hero__content">
-<span class="hero__eyebrow">Учебный проект · Semantic UI · GSAP</span>
-<h1 class="ui header hero__title">Анимации и переходы <span class="hero__title-accent">в вебе</span></h1>
-<p class="hero__lead">Пошаговый справочник о том, как оживить интерфейс: от одной строчки <code>transition</code> до сложных таймлайнов GSAP. Каждая тема сопровождается живыми демо, которые можно потрогать прямо на странице.</p>
-<div class="hero__actions">
-<a class="ui large yellow button" href="transitions.html"><i class="play icon" aria-hidden="true"></i>Начать с CSS</a>
-<a class="ui large inverted basic button" href="gsap.html">Попробовать GSAP</a>
-</div>
-</div>
-</div>
-<div class="ui container page">
-<div class="ui grid page__layout">
-<main id="main" class="sixteen wide mobile sixteen wide tablet eleven wide computer column page__main">
-<section class="section js-reveal" id="about" aria-labelledby="about-title">
-<h2 class="ui header section__title" id="about-title">Зачем интерфейсу движение</h2>
-<p>Анимация в интерфейсе — это не украшение, а способ объяснить пользователю, что произошло. Когда карточка плавно раскрывается, человек видит, <em>откуда</em> появился новый контент. Когда кнопка слегка «проседает» при нажатии, он понимает, что действие принято. Хорошее движение снижает когнитивную нагрузку и делает продукт предсказуемым.</p>
-<p>При этом плохая анимация раздражает сильнее, чем её отсутствие: слишком долгие переходы тормозят работу, а резкие и хаотичные движения отвлекают. Поэтому на этом сайте мы разбираем не только синтаксис, но и принципы: какую длительность выбирать, какие свойства анимировать и как не навредить людям с вестибулярными нарушениями.</p>
-<h3 class="ui header">Пять задач анимации в UI</h3>
-<ul class="ui list">
-<li><strong>Обратная связь</strong> — подтверждение нажатия, наведения, отправки формы.</li>
-<li><strong>Связь состояний</strong> — показывает, как элемент «переходит» из одного вида в другой.</li>
-<li><strong>Привлечение внимания</strong> — мягко указывает на уведомление или ошибку.</li>
-<li><strong>Пространственная ориентация</strong> — помогает понять, куда «ушла» страница или модальное окно.</li>
-<li><strong>Характер бренда</strong> — упругие, спокойные или строгие движения формируют настроение продукта.</li>
-</ul>
-</section>
-<section class="section js-reveal" id="numbers" aria-labelledby="numbers-title">
-<h2 class="ui header section__title" id="numbers-title">Анимация в цифрах</h2>
-<p>Несколько ориентиров, которые пригодятся на любом проекте:</p>
-<div class="stats">
-<div class="stats__item"><span class="stats__value" data-count="60" data-suffix=" FPS">60 FPS</span><span class="stats__label">целевая частота кадров для плавного движения</span></div>
-<div class="stats__item"><span class="stats__value" data-count="16" data-suffix=" мс">16 мс</span><span class="stats__label">бюджет времени на один кадр при 60 Гц</span></div>
-<div class="stats__item"><span class="stats__value" data-count="300" data-suffix=" мс">300 мс</span><span class="stats__label">типичная длительность перехода в интерфейсе</span></div>
-</div>
-</section>
-<section class="section js-reveal" id="sections" aria-labelledby="sections-title">
-<h2 class="ui header section__title" id="sections-title">Разделы справочника</h2>
-<div class="ui three doubling stackable cards">
-<article class="ui card feature-card">
-<a class="feature-card__media image" href="transitions.html" tabindex="-1" aria-hidden="true">
-<picture>
-<source type="image/webp" srcset="img/transitions-480.webp 480w, img/transitions-800.webp 800w, img/transitions-1200.webp 1200w" sizes="(min-width: 1200px) 240px, (min-width: 992px) 200px, (min-width: 768px) 340px, calc(100vw - 32px)">
-<img src="img/transitions-800.jpg" srcset="img/transitions-480.jpg 480w, img/transitions-800.jpg 800w, img/transitions-1200.jpg 1200w" sizes="(min-width: 1200px) 240px, (min-width: 992px) 200px, (min-width: 768px) 340px, calc(100vw - 32px)" width="1200" height="800" alt="" loading="lazy" decoding="async">
-</picture>
-</a>
-<div class="content">
-<span class="ui mini violet basic label">Основы</span>
-<h3 class="header"><a href="transitions.html">CSS transitions</a></h3>
-<p class="description">Плавная смена состояний: hover, focus, открытие панелей.</p>
-</div>
-<div class="extra content">
-<a href="transitions.html">Открыть раздел <i class="arrow right icon" aria-hidden="true"></i></a>
-</div>
-</article>
-<article class="ui card feature-card">
-<a class="feature-card__media image" href="keyframes.html" tabindex="-1" aria-hidden="true">
-<picture>
-<source type="image/webp" srcset="img/keyframes-480.webp 480w, img/keyframes-800.webp 800w, img/keyframes-1200.webp 1200w" sizes="(min-width: 1200px) 240px, (min-width: 992px) 200px, (min-width: 768px) 340px, calc(100vw - 32px)">
-<img src="img/keyframes-800.jpg" srcset="img/keyframes-480.jpg 480w, img/keyframes-800.jpg 800w, img/keyframes-1200.jpg 1200w" sizes="(min-width: 1200px) 240px, (min-width: 992px) 200px, (min-width: 768px) 340px, calc(100vw - 32px)" width="1200" height="800" alt="" loading="lazy" decoding="async">
-</picture>
-</a>
-<div class="content">
-<span class="ui mini violet basic label">Основы</span>
-<h3 class="header"><a href="keyframes.html">@keyframes</a></h3>
-<p class="description">Многошаговые и бесконечные анимации без единой строки JS.</p>
-</div>
-<div class="extra content">
-<a href="keyframes.html">Открыть раздел <i class="arrow right icon" aria-hidden="true"></i></a>
-</div>
-</article>
-<article class="ui card feature-card">
-<a class="feature-card__media image" href="javascript.html" tabindex="-1" aria-hidden="true">
-<picture>
-<source type="image/webp" srcset="img/javascript-480.webp 480w, img/javascript-800.webp 800w, img/javascript-1200.webp 1200w" sizes="(min-width: 1200px) 240px, (min-width: 992px) 200px, (min-width: 768px) 340px, calc(100vw - 32px)">
-<img src="img/javascript-800.jpg" srcset="img/javascript-480.jpg 480w, img/javascript-800.jpg 800w, img/javascript-1200.jpg 1200w" sizes="(min-width: 1200px) 240px, (min-width: 992px) 200px, (min-width: 768px) 340px, calc(100vw - 32px)" width="1200" height="800" alt="" loading="lazy" decoding="async">
-</picture>
-</a>
-<div class="content">
-<span class="ui mini violet basic label">JS</span>
-<h3 class="header"><a href="javascript.html">JavaScript</a></h3>
-<p class="description">requestAnimationFrame, Web Animations API и IntersectionObserver.</p>
-</div>
-<div class="extra content">
-<a href="javascript.html">Открыть раздел <i class="arrow right icon" aria-hidden="true"></i></a>
-</div>
-</article>
-<article class="ui card feature-card">
-<a class="feature-card__media image" href="gsap.html" tabindex="-1" aria-hidden="true">
-<picture>
-<source type="image/webp" srcset="img/gsap-480.webp 480w, img/gsap-800.webp 800w, img/gsap-1200.webp 1200w" sizes="(min-width: 1200px) 240px, (min-width: 992px) 200px, (min-width: 768px) 340px, calc(100vw - 32px)">
-<img src="img/gsap-800.jpg" srcset="img/gsap-480.jpg 480w, img/gsap-800.jpg 800w, img/gsap-1200.jpg 1200w" sizes="(min-width: 1200px) 240px, (min-width: 992px) 200px, (min-width: 768px) 340px, calc(100vw - 32px)" width="1200" height="800" alt="" loading="lazy" decoding="async">
-</picture>
-</a>
-<div class="content">
-<span class="ui mini violet basic label">Библиотека</span>
-<h3 class="header"><a href="gsap.html">GSAP</a></h3>
-<p class="description">Твины, таймлайны, stagger и ScrollTrigger — профессиональный стандарт.</p>
-</div>
-<div class="extra content">
-<a href="gsap.html">Открыть раздел <i class="arrow right icon" aria-hidden="true"></i></a>
-</div>
-</article>
-<article class="ui card feature-card">
-<a class="feature-card__media image" href="easing.html" tabindex="-1" aria-hidden="true">
-<picture>
-<source type="image/webp" srcset="img/easing-480.webp 480w, img/easing-800.webp 800w, img/easing-1200.webp 1200w" sizes="(min-width: 1200px) 240px, (min-width: 992px) 200px, (min-width: 768px) 340px, calc(100vw - 32px)">
-<img src="img/easing-800.jpg" srcset="img/easing-480.jpg 480w, img/easing-800.jpg 800w, img/easing-1200.jpg 1200w" sizes="(min-width: 1200px) 240px, (min-width: 992px) 200px, (min-width: 768px) 340px, calc(100vw - 32px)" width="1200" height="800" alt="" loading="lazy" decoding="async">
-</picture>
-</a>
-<div class="content">
-<span class="ui mini violet basic label">Теория</span>
-<h3 class="header"><a href="easing.html">Easing</a></h3>
-<p class="description">Кривые Безье и функции плавности: как движение передаёт характер.</p>
-</div>
-<div class="extra content">
-<a href="easing.html">Открыть раздел <i class="arrow right icon" aria-hidden="true"></i></a>
-</div>
-</article>
-<article class="ui card feature-card">
-<a class="feature-card__media image" href="performance.html" tabindex="-1" aria-hidden="true">
-<picture>
-<source type="image/webp" srcset="img/performance-480.webp 480w, img/performance-800.webp 800w, img/performance-1200.webp 1200w" sizes="(min-width: 1200px) 240px, (min-width: 992px) 200px, (min-width: 768px) 340px, calc(100vw - 32px)">
-<img src="img/performance-800.jpg" srcset="img/performance-480.jpg 480w, img/performance-800.jpg 800w, img/performance-1200.jpg 1200w" sizes="(min-width: 1200px) 240px, (min-width: 992px) 200px, (min-width: 768px) 340px, calc(100vw - 32px)" width="1200" height="800" alt="" loading="lazy" decoding="async">
-</picture>
-</a>
-<div class="content">
-<span class="ui mini violet basic label">Оптимизация</span>
-<h3 class="header"><a href="performance.html">Производительность</a></h3>
-<p class="description">Конвейер рендеринга, 60 FPS, will-change и доступность.</p>
-</div>
-<div class="extra content">
-<a href="performance.html">Открыть раздел <i class="arrow right icon" aria-hidden="true"></i></a>
-</div>
-</article>
-<article class="ui card feature-card">
-<a class="feature-card__media image" href="comparison.html" tabindex="-1" aria-hidden="true">
-<picture>
-<source type="image/webp" srcset="img/comparison-480.webp 480w, img/comparison-800.webp 800w, img/comparison-1200.webp 1200w" sizes="(min-width: 1200px) 240px, (min-width: 992px) 200px, (min-width: 768px) 340px, calc(100vw - 32px)">
-<img src="img/comparison-800.jpg" srcset="img/comparison-480.jpg 480w, img/comparison-800.jpg 800w, img/comparison-1200.jpg 1200w" sizes="(min-width: 1200px) 240px, (min-width: 992px) 200px, (min-width: 768px) 340px, calc(100vw - 32px)" width="1200" height="800" alt="" loading="lazy" decoding="async">
-</picture>
-</a>
-<div class="content">
-<span class="ui mini violet basic label">Итоги</span>
-<h3 class="header"><a href="comparison.html">Сравнение подходов</a></h3>
-<p class="description">Таблица «CSS vs WAAPI vs GSAP» и советы по выбору инструмента.</p>
-</div>
-<div class="extra content">
-<a href="comparison.html">Открыть раздел <i class="arrow right icon" aria-hidden="true"></i></a>
-</div>
-</article>
-<article class="ui card feature-card">
-<a class="feature-card__media image" href="gallery.html" tabindex="-1" aria-hidden="true">
-<picture>
-<source type="image/webp" srcset="img/orbit-480.webp 480w, img/orbit-800.webp 800w, img/orbit-1200.webp 1200w" sizes="(min-width: 1200px) 240px, (min-width: 992px) 200px, (min-width: 768px) 340px, calc(100vw - 32px)">
-<img src="img/orbit-800.jpg" srcset="img/orbit-480.jpg 480w, img/orbit-800.jpg 800w, img/orbit-1200.jpg 1200w" sizes="(min-width: 1200px) 240px, (min-width: 992px) 200px, (min-width: 768px) 340px, calc(100vw - 32px)" width="1200" height="800" alt="" loading="lazy" decoding="async">
-</picture>
-</a>
-<div class="content">
-<span class="ui mini violet basic label">Примеры</span>
-<h3 class="header"><a href="gallery.html">Галерея</a></h3>
-<p class="description">Коллекция визуальных примеров с фильтрами и модальным окном.</p>
-</div>
-<div class="extra content">
-<a href="gallery.html">Открыть раздел <i class="arrow right icon" aria-hidden="true"></i></a>
-</div>
-</article>
-</div>
-</section>
-<section class="section js-reveal" id="principles" aria-labelledby="principles-title">
-<h2 class="ui header section__title" id="principles-title">Принципы хорошей анимации</h2>
-<ol class="ui list">
-<li><strong>Длительность соразмерна изменению.</strong> Мелкие элементы — 100–200 мс, панели и модальные окна — 250–400 мс, крупные сцены — до 600 мс.</li>
-<li><strong>Правильная плавность.</strong> Появление — <code>ease-out</code> (быстрый старт, мягкая остановка), исчезновение — <code>ease-in</code>.</li>
-<li><strong>Анимируйте дешёвые свойства.</strong> <code>transform</code> и <code>opacity</code> обрабатываются компоновщиком и не вызывают перерасчёт макета.</li>
-<li><strong>Смысл важнее эффекта.</strong> Каждое движение должно отвечать на вопрос «что изменилось?».</li>
-<li><strong>Последовательность вместо одновременности.</strong> Небольшая задержка между элементами группы (stagger) помогает глазу считывать порядок.</li>
-<li><strong>Уважайте настройки пользователя.</strong> Медиазапрос <code>prefers-reduced-motion</code> позволяет отключить лишнее движение.</li>
-</ol>
-</section>
-<section class="section js-reveal" id="path" aria-labelledby="path-title">
-<h2 class="ui header section__title" id="path-title">Как изучать материал</h2>
-<p>Разделы выстроены от простого к сложному. Рекомендуемый маршрут:</p>
-<div class="ui four fluid stackable mini steps">
-<a class="step" href="transitions.html"><i class="exchange icon" aria-hidden="true"></i><span class="content"><span class="title">CSS</span><span class="description">transitions и keyframes</span></span></a>
-<a class="step" href="javascript.html"><i class="code icon" aria-hidden="true"></i><span class="content"><span class="title">JS</span><span class="description">rAF и WAAPI</span></span></a>
-<a class="step" href="gsap.html"><i class="bolt icon" aria-hidden="true"></i><span class="content"><span class="title">GSAP</span><span class="description">таймлайны и скролл</span></span></a>
-<a class="step" href="performance.html"><i class="tachometer alternate icon" aria-hidden="true"></i><span class="content"><span class="title">Оптимизация</span><span class="description">60 FPS и доступность</span></span></a>
-</div>
-<div class="ui info message note">
-<div class="header">Живые демо</div>
-<p>На страницах разделов есть интерактивные блоки с кнопками и ползунками. Меняйте параметры и сравнивайте результат — так приёмы запоминаются быстрее, чем по описанию.</p>
-</div>
-</section>
-</main>
-<aside class="sixteen wide mobile sixteen wide tablet five wide computer column page__aside" aria-label="Боковая панель">
-<div class="sidebar">
-<nav class="sidebar__block" aria-label="Содержание страницы">
-<h2 class="ui header sidebar__title"><i class="list ul icon" aria-hidden="true"></i><span class="content">На этой странице</span></h2>
-<ul class="ui list toc">
-<li class="item"><a href="#about">Зачем интерфейсу движение</a></li>
-<li class="item"><a href="#numbers">Анимация в цифрах</a></li>
-<li class="item"><a href="#sections">Разделы справочника</a></li>
-<li class="item"><a href="#principles">Принципы хорошей анимации</a></li>
-<li class="item"><a href="#path">Как изучать материал</a></li>
-</ul>
-</nav>
-<section class="sidebar__block sidebar__block--promo">
-<h2 class="ui header sidebar__title"><i class="lightbulb outline icon" aria-hidden="true"></i><span class="content">Совет дня</span></h2>
-<p class="tip__text">Если сомневаетесь в длительности, начните с 200 мс и ease-out. Большинство интерфейсных переходов укладываются в диапазон 150–300 мс.</p>
-</section>
-<section class="sidebar__block">
-<h2 class="ui header sidebar__title"><i class="paper plane outline icon" aria-hidden="true"></i><span class="content">Рассылка</span></h2>
-<p>Раз в месяц — подборка свежих приёмов анимации и разборы демо.</p>
-<form class="ui form subscribe-form" action="#" method="post" novalidate>
-<div class="field">
-<label for="subscribe-index">E-mail</label>
-<input id="subscribe-index" type="email" name="email" placeholder="you@example.com" autocomplete="email">
-</div>
-<button class="ui fluid violet button" type="submit">Подписаться</button>
-<div class="ui success message"><p>Готово! Письмо с подтверждением уже летит к вам.</p></div>
-</form>
-</section>
-</div>
-</aside>
-</div>
-</div>
-<footer class="site-footer">
-<div class="ui container">
-<div class="site-footer__grid">
-<div>
-<h2 class="site-footer__title">Motion Lab</h2>
-<p>Учебный справочник по анимациям и переходам в вебе: CSS transitions, @keyframes, JavaScript-анимации и библиотека GSAP. Сверстан на CSS-фреймворке Semantic UI.</p>
-<div class="site-footer__social">
-<a class="ui circular icon inverted button" href="https://github.com/FAV3R/motion-lab" target="_blank" rel="noopener" aria-label="GitHub"><i class="github icon" aria-hidden="true"></i></a>
-<a class="ui circular icon inverted button" href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram"><i class="telegram plane icon" aria-hidden="true"></i></a>
-<a class="ui circular icon inverted button" href="https://vk.com/" target="_blank" rel="noopener" aria-label="ВКонтакте"><i class="vk icon" aria-hidden="true"></i></a>
-</div>
-</div>
-<nav aria-label="Разделы сайта">
-<h2 class="site-footer__title">Разделы</h2>
-<ul class="site-footer__list">
-<li><a href="transitions.html">Переходы</a></li>
-<li><a href="keyframes.html">Keyframes</a></li>
-<li><a href="javascript.html">JavaScript</a></li>
-<li><a href="gsap.html">GSAP</a></li>
-<li><a href="easing.html">Easing</a></li>
-<li><a href="performance.html">Скорость</a></li>
-<li><a href="comparison.html">Сравнение</a></li>
-<li><a href="gallery.html">Галерея</a></li>
-</ul>
-</nav>
-<div>
-<h2 class="site-footer__title">Документация</h2>
-<ul class="site-footer__list">
-<li><a href="https://developer.mozilla.org/ru/docs/Web/CSS/CSS_transitions" target="_blank" rel="noopener">MDN: CSS transitions</a></li>
-<li><a href="https://developer.mozilla.org/ru/docs/Web/CSS/CSS_animations" target="_blank" rel="noopener">MDN: CSS animations</a></li>
-<li><a href="https://gsap.com/docs/v3/" target="_blank" rel="noopener">GSAP Docs</a></li>
-<li><a href="https://semantic-ui.com/" target="_blank" rel="noopener">Semantic UI</a></li>
-</ul>
-</div>
-<div>
-<h2 class="site-footer__title">Контакты</h2>
-<address>
-<ul class="site-footer__list">
-<li><i class="envelope outline icon" aria-hidden="true"></i><a href="mailto:motionlab@example.com">motionlab@example.com</a></li>
-<li><i class="phone icon" aria-hidden="true"></i><a href="tel:+70000000000">+7 (000) 000-00-00</a></li>
-<li><i class="map marker alternate icon" aria-hidden="true"></i>Учебный проект, 2026</li>
-</ul>
-</address>
-</div>
-</div>
-<div class="site-footer__bottom">
-<p>&copy; 2026 Motion Lab. Автор: Гоглев Игорь Олегович, группа 335. Все иллюстрации созданы для проекта. Тексты распространяются по лицензии CC BY 4.0.</p>
-</div>
-</div>
-</footer>
-<button class="ui circular violet icon button to-top" type="button" aria-label="Наверх"><i class="arrow up icon" aria-hidden="true"></i></button>
+  <header class="site-header">
+    <div class="ui container">
+      <div class="site-header__top">
+        <a class="site-header__logo" href="index.html">Motion Lab</a>
+        <button class="ui inverted basic icon button site-header__toggle" type="button" aria-label="Открыть меню" aria-expanded="false">
+          <i class="bars icon"></i>
+        </button>
+      </div>
+      <nav class="site-header__nav" aria-label="Главное меню">
+        <div class="ui secondary inverted menu site-header__menu">
+          <a class="active item" href="index.html" aria-current="page">Главная</a>
+          <a class="item" href="transitions.html">Переходы</a>
+          <a class="item" href="keyframes.html">Анимации</a>
+          <a class="item" href="javascript.html">JavaScript</a>
+          <a class="item" href="gsap.html">GSAP</a>
+          <a class="item" href="comparison.html">Сравнение</a>
+          <a class="item" href="gallery.html">Галерея</a>
+          <a class="item" href="contacts.html">Контакты</a>
+        </div>
+      </nav>
+    </div>
+  </header>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.5.0/semantic.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="js/main.min.js"></script>
+  <div class="ui container page">
+    <div class="ui grid">
+      <main class="sixteen wide mobile sixteen wide tablet eleven wide computer column">
+        <h1 class="ui header page__title">Анимации и переходы в вебе</h1>
+        <p class="page__lead">Учебный сайт о том, как делать анимации на CSS, JavaScript и с помощью библиотеки GSAP.</p>
+
+        <section class="content-section js-fade" id="intro">
+          <h2 class="ui header">О сайте</h2>
+          <figure class="content-section__image">
+            <picture>
+              <source type="image/webp" srcset="img/hero-480.webp 480w, img/hero-800.webp 800w, img/hero-1200.webp 1200w" sizes="(min-width: 992px) 700px, 100vw">
+              <img src="img/hero-800.jpg" srcset="img/hero-480.jpg 480w, img/hero-800.jpg 800w, img/hero-1200.jpg 1200w" sizes="(min-width: 992px) 700px, 100vw" width="1200" height="800" alt="Цветные круги, летящие по кривой" loading="lazy">
+            </picture>
+            <figcaption>Анимация — это изменение свойств элемента во времени</figcaption>
+          </figure>
+          <p>Этот сайт я сделал в рамках учебного проекта по CSS-фреймворкам. Тема проекта — анимации и переходы. Здесь собраны основные способы «оживить» веб-страницу: от простых CSS-переходов до библиотеки GSAP.</p>
+          <p>В каждом разделе есть немного теории, примеры кода и небольшие демо, которые можно попробовать прямо на странице. Сайт сверстан на фреймворке Semantic UI, а анимации на самом сайте сделаны с помощью CSS и GSAP.</p>
+        </section>
+
+        <section class="content-section js-fade" id="why">
+          <h2 class="ui header">Зачем нужна анимация</h2>
+          <p>Анимация на сайте нужна не только для красоты. Правильно сделанная анимация помогает пользователю понять, что происходит на странице:</p>
+          <ul class="ui list">
+            <li>показывает, что действие выполнено (например, кнопка нажалась);</li>
+            <li>объясняет, откуда появился новый элемент (выпадающее меню, модальное окно);</li>
+            <li>привлекает внимание к важному — ошибке в форме или уведомлению;</li>
+            <li>делает интерфейс приятнее и «живее».</li>
+          </ul>
+          <p>Но если анимации слишком много или она слишком медленная, сайт начинает раздражать. Поэтому важно знать меру.</p>
+        </section>
+
+        <section class="content-section js-fade" id="sections">
+          <h2 class="ui header">Разделы сайта</h2>
+          <div class="ui three doubling stackable cards">
+            <div class="ui card section-card">
+              <a class="image" href="transitions.html">
+                <picture>
+                  <source type="image/webp" srcset="img/transitions-480.webp 480w, img/transitions-800.webp 800w, img/transitions-1200.webp 1200w" sizes="(min-width: 992px) 230px, (min-width: 768px) 350px, 100vw">
+                  <img src="img/transitions-800.jpg" srcset="img/transitions-480.jpg 480w, img/transitions-800.jpg 800w, img/transitions-1200.jpg 1200w" sizes="(min-width: 992px) 230px, (min-width: 768px) 350px, 100vw" width="1200" height="800" alt="CSS-переходы" loading="lazy">
+                </picture>
+              </a>
+              <div class="content">
+                <a class="header" href="transitions.html">CSS-переходы</a>
+                <div class="description">Как плавно менять цвет, размер и положение элементов при наведении.</div>
+              </div>
+            </div>
+            <div class="ui card section-card">
+              <a class="image" href="keyframes.html">
+                <picture>
+                  <source type="image/webp" srcset="img/keyframes-480.webp 480w, img/keyframes-800.webp 800w, img/keyframes-1200.webp 1200w" sizes="(min-width: 992px) 230px, (min-width: 768px) 350px, 100vw">
+                  <img src="img/keyframes-800.jpg" srcset="img/keyframes-480.jpg 480w, img/keyframes-800.jpg 800w, img/keyframes-1200.jpg 1200w" sizes="(min-width: 992px) 230px, (min-width: 768px) 350px, 100vw" width="1200" height="800" alt="CSS-анимации" loading="lazy">
+                </picture>
+              </a>
+              <div class="content">
+                <a class="header" href="keyframes.html">CSS-анимации</a>
+                <div class="description">Правило @keyframes и анимации, которые работают без JavaScript.</div>
+              </div>
+            </div>
+            <div class="ui card section-card">
+              <a class="image" href="javascript.html">
+                <picture>
+                  <source type="image/webp" srcset="img/javascript-480.webp 480w, img/javascript-800.webp 800w, img/javascript-1200.webp 1200w" sizes="(min-width: 992px) 230px, (min-width: 768px) 350px, 100vw">
+                  <img src="img/javascript-800.jpg" srcset="img/javascript-480.jpg 480w, img/javascript-800.jpg 800w, img/javascript-1200.jpg 1200w" sizes="(min-width: 992px) 230px, (min-width: 768px) 350px, 100vw" width="1200" height="800" alt="JavaScript" loading="lazy">
+                </picture>
+              </a>
+              <div class="content">
+                <a class="header" href="javascript.html">JavaScript</a>
+                <div class="description">requestAnimationFrame и Web Animations API.</div>
+              </div>
+            </div>
+            <div class="ui card section-card">
+              <a class="image" href="gsap.html">
+                <picture>
+                  <source type="image/webp" srcset="img/gsap-480.webp 480w, img/gsap-800.webp 800w, img/gsap-1200.webp 1200w" sizes="(min-width: 992px) 230px, (min-width: 768px) 350px, 100vw">
+                  <img src="img/gsap-800.jpg" srcset="img/gsap-480.jpg 480w, img/gsap-800.jpg 800w, img/gsap-1200.jpg 1200w" sizes="(min-width: 992px) 230px, (min-width: 768px) 350px, 100vw" width="1200" height="800" alt="GSAP" loading="lazy">
+                </picture>
+              </a>
+              <div class="content">
+                <a class="header" href="gsap.html">GSAP</a>
+                <div class="description">Популярная библиотека для сложных анимаций и таймлайнов.</div>
+              </div>
+            </div>
+            <div class="ui card section-card">
+              <a class="image" href="comparison.html">
+                <picture>
+                  <source type="image/webp" srcset="img/comparison-480.webp 480w, img/comparison-800.webp 800w, img/comparison-1200.webp 1200w" sizes="(min-width: 992px) 230px, (min-width: 768px) 350px, 100vw">
+                  <img src="img/comparison-800.jpg" srcset="img/comparison-480.jpg 480w, img/comparison-800.jpg 800w, img/comparison-1200.jpg 1200w" sizes="(min-width: 992px) 230px, (min-width: 768px) 350px, 100vw" width="1200" height="800" alt="Сравнение" loading="lazy">
+                </picture>
+              </a>
+              <div class="content">
+                <a class="header" href="comparison.html">Сравнение</a>
+                <div class="description">Таблица: что лучше выбрать для своей задачи.</div>
+              </div>
+            </div>
+            <div class="ui card section-card">
+              <a class="image" href="gallery.html">
+                <picture>
+                  <source type="image/webp" srcset="img/orbit-480.webp 480w, img/orbit-800.webp 800w, img/orbit-1200.webp 1200w" sizes="(min-width: 992px) 230px, (min-width: 768px) 350px, 100vw">
+                  <img src="img/orbit-800.jpg" srcset="img/orbit-480.jpg 480w, img/orbit-800.jpg 800w, img/orbit-1200.jpg 1200w" sizes="(min-width: 992px) 230px, (min-width: 768px) 350px, 100vw" width="1200" height="800" alt="Галерея" loading="lazy">
+                </picture>
+              </a>
+              <div class="content">
+                <a class="header" href="gallery.html">Галерея</a>
+                <div class="description">Картинки-иллюстрации к разным видам анимаций.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section js-fade" id="rules">
+          <h2 class="ui header">Основные правила</h2>
+          <ol class="ui list">
+            <li>Длительность обычного перехода — от 200 до 500 мс.</li>
+            <li>Лучше всего анимировать свойства <code>transform</code> и <code>opacity</code>, они работают быстрее всего.</li>
+            <li>Для появления элементов подходит <code>ease-out</code>, для исчезновения — <code>ease-in</code>.</li>
+            <li>Анимация должна что-то объяснять, а не просто отвлекать.</li>
+            <li>Нужно учитывать настройку <code>prefers-reduced-motion</code> для людей, которым мешает движение на экране.</li>
+          </ol>
+        </section>
+      </main>
+
+      <aside class="sixteen wide mobile sixteen wide tablet five wide computer column">
+        <div class="sidebar">
+          <div class="ui segment sidebar__block">
+            <h2 class="ui small header">Содержание</h2>
+            <div class="ui link list">
+              <a class="item" href="#intro">О сайте</a>
+              <a class="item" href="#why">Зачем нужна анимация</a>
+              <a class="item" href="#sections">Разделы сайта</a>
+              <a class="item" href="#rules">Основные правила</a>
+            </div>
+          </div>
+          <div class="ui segment sidebar__block">
+            <h2 class="ui small header">Полезные ссылки</h2>
+            <div class="ui bulleted link list">
+              <a class="item" href="https://developer.mozilla.org/ru/docs/Web/CSS/CSS_transitions">MDN: CSS-переходы</a>
+              <a class="item" href="https://developer.mozilla.org/ru/docs/Web/CSS/CSS_animations">MDN: CSS-анимации</a>
+              <a class="item" href="https://gsap.com/docs/v3/">Документация GSAP</a>
+              <a class="item" href="https://semantic-ui.com/">Semantic UI</a>
+            </div>
+          </div>
+          <div class="ui segment sidebar__block">
+            <h2 class="ui small header">Подписка на новости</h2>
+            <p>Оставьте e-mail, и я пришлю, когда на сайте появятся новые примеры.</p>
+            <form class="ui form subscribe-form" action="#" method="post" novalidate>
+              <div class="field">
+                <label for="subscribe-email">E-mail</label>
+                <input type="email" id="subscribe-email" name="email" placeholder="example@mail.ru">
+              </div>
+              <button class="ui violet fluid button" type="submit">Подписаться</button>
+              <div class="ui success message">Спасибо за подписку!</div>
+              <div class="ui error message"></div>
+            </form>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="ui inverted vertical segment site-footer">
+    <div class="ui container">
+      <div class="ui stackable inverted divided three column grid">
+        <div class="column">
+          <h2 class="ui inverted small header">О проекте</h2>
+          <p>Учебный сайт про анимации и переходы в веб-разработке. Сделан на CSS-фреймворке Semantic UI с использованием библиотеки GSAP.</p>
+        </div>
+        <div class="column">
+          <h2 class="ui inverted small header">Разделы</h2>
+          <div class="ui inverted link list">
+            <a class="item" href="transitions.html">Переходы</a>
+            <a class="item" href="keyframes.html">Анимации</a>
+            <a class="item" href="javascript.html">JavaScript</a>
+            <a class="item" href="gsap.html">GSAP</a>
+            <a class="item" href="comparison.html">Сравнение</a>
+            <a class="item" href="gallery.html">Галерея</a>
+          </div>
+        </div>
+        <div class="column">
+          <h2 class="ui inverted small header">Контакты</h2>
+          <div class="ui inverted list">
+            <div class="item"><i class="mail icon"></i><div class="content"><a href="mailto:motionlab@example.com">motionlab@example.com</a></div></div>
+            <div class="item"><i class="github icon"></i><div class="content"><a href="https://github.com/FAV3R/motion-lab">github.com/FAV3R</a></div></div>
+          </div>
+        </div>
+      </div>
+      <p class="site-footer__copy">&copy; 2026 Гоглев Игорь Олегович, группа 335. Учебный проект.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.5.0/semantic.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="js/main.min.js"></script>
 </body>
 </html>

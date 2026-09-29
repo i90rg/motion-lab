@@ -1,275 +1,238 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CSS transitions — Motion Lab</title>
-<meta name="description" content="Как работают CSS-переходы: свойства transition, анимация height: auto, событие transitionend и интерактивное демо.">
-<meta name="theme-color" content="#6435c9">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.5.0/semantic.min.css">
-<link rel="stylesheet" href="css/style.min.css">
-<script>document.documentElement.classList.add('js');</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS-переходы | Motion Lab</title>
+  <meta name="description" content="CSS-переходы (transition): синтаксис, свойства, функции плавности и пример.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.5.0/semantic.min.css">
+  <link rel="stylesheet" href="css/style.min.css">
 </head>
 <body>
-<a class="skip-link" href="#main">Перейти к содержимому</a>
-<div class="progress-bar" aria-hidden="true"></div>
-<header class="site-header">
-<div class="ui container site-header__inner">
-<a class="site-header__logo" href="index.html" aria-label="Motion Lab — на главную">
-<span class="site-header__logo-mark" aria-hidden="true"></span>
-<span class="site-header__logo-text">Motion Lab<small>анимации для веба</small></span>
-</a>
-<button class="ui icon button site-header__burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
-<i class="bars icon" aria-hidden="true"></i>
-</button>
-<nav class="site-nav" id="site-nav" aria-label="Основная навигация">
-<div class="ui secondary menu site-nav__menu">
-<a class="item site-nav__link" href="index.html">Главная</a>
-<a class="active item site-nav__link" href="transitions.html" aria-current="page">Переходы</a>
-<a class="item site-nav__link" href="keyframes.html">Keyframes</a>
-<a class="item site-nav__link" href="javascript.html">JavaScript</a>
-<a class="item site-nav__link" href="gsap.html">GSAP</a>
-<a class="item site-nav__link" href="easing.html">Easing</a>
-<a class="item site-nav__link" href="performance.html">Скорость</a>
-<a class="item site-nav__link" href="comparison.html">Сравнение</a>
-<a class="item site-nav__link" href="gallery.html">Галерея</a>
-<a class="item site-nav__link" href="contacts.html">Контакты</a>
-</div>
-</nav>
-</div>
-</header>
-<div class="hero hero--page">
-<div class="hero__media">
-<picture>
-<source type="image/webp" srcset="img/transitions-480.webp 480w, img/transitions-800.webp 800w, img/transitions-1200.webp 1200w" sizes="100vw">
-<img src="img/transitions-800.jpg" srcset="img/transitions-480.jpg 480w, img/transitions-800.jpg 800w, img/transitions-1200.jpg 1200w" sizes="100vw" width="1200" height="800" alt="" fetchpriority="high" decoding="async">
-</picture>
-</div>
-<div class="ui container hero__content">
-<nav class="ui breadcrumb breadcrumb" aria-label="Хлебные крошки">
-<a class="section" href="index.html">Главная</a>
-<i class="right angle icon divider" aria-hidden="true"></i>
-<span class="active section">Переходы</span>
-</nav>
-<h1 class="ui header hero__title">CSS transitions</h1>
-<p class="hero__lead">Самый простой способ оживить интерфейс: плавная смена значения свойства между двумя состояниями.</p>
-</div>
-</div>
-<div class="ui container page">
-<div class="ui grid page__layout">
-<main id="main" class="sixteen wide mobile sixteen wide tablet eleven wide computer column page__main">
-<section class="section js-reveal" id="basics" aria-labelledby="basics-title">
-<h2 class="ui header section__title" id="basics-title">Что такое CSS transition</h2>
-<figure class="section__figure">
-<picture>
-<source type="image/webp" srcset="img/transitions-480.webp 480w, img/transitions-800.webp 800w, img/transitions-1200.webp 1200w" sizes="(min-width: 1200px) 760px, (min-width: 992px) 620px, calc(100vw - 32px)">
-<img src="img/transitions-800.jpg" srcset="img/transitions-480.jpg 480w, img/transitions-800.jpg 800w, img/transitions-1200.jpg 1200w" sizes="(min-width: 1200px) 760px, (min-width: 992px) 620px, calc(100vw - 32px)" width="1200" height="800" alt="Квадрат, плавно превращающийся в круг" loading="lazy" decoding="async">
-</picture>
-<figcaption class="section__caption">Переход — это интерполяция между двумя состояниями свойства</figcaption>
-</figure>
-<p>Свойство <code>transition</code> говорит браузеру: «когда значение этого свойства изменится, не меняй его мгновенно, а плавно проведи через все промежуточные значения». Изменение может быть вызвано чем угодно — псевдоклассом <code>:hover</code>, <code>:focus</code>, добавлением класса через JavaScript или медиазапросом.</p>
-<p>Переход всегда описывает движение между <strong>двумя</strong> состояниями: начальным и конечным. Если нужны промежуточные шаги или бесконечное повторение — это уже задача для <a href="keyframes.html">@keyframes</a>.</p>
-<pre class="code"><code>.button {
+  <header class="site-header">
+    <div class="ui container">
+      <div class="site-header__top">
+        <a class="site-header__logo" href="index.html">Motion Lab</a>
+        <button class="ui inverted basic icon button site-header__toggle" type="button" aria-label="Открыть меню" aria-expanded="false">
+          <i class="bars icon"></i>
+        </button>
+      </div>
+      <nav class="site-header__nav" aria-label="Главное меню">
+        <div class="ui secondary inverted menu site-header__menu">
+          <a class="item" href="index.html">Главная</a>
+          <a class="active item" href="transitions.html" aria-current="page">Переходы</a>
+          <a class="item" href="keyframes.html">Анимации</a>
+          <a class="item" href="javascript.html">JavaScript</a>
+          <a class="item" href="gsap.html">GSAP</a>
+          <a class="item" href="comparison.html">Сравнение</a>
+          <a class="item" href="gallery.html">Галерея</a>
+          <a class="item" href="contacts.html">Контакты</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <div class="ui container page">
+    <div class="ui grid">
+      <main class="sixteen wide mobile sixteen wide tablet eleven wide computer column">
+        <h1 class="ui header page__title">CSS-переходы</h1>
+        <p class="page__lead">Переход (transition) — самый простой способ сделать плавное изменение стилей.</p>
+
+        <section class="content-section js-fade" id="what">
+          <h2 class="ui header">Что такое transition</h2>
+          <figure class="content-section__image">
+            <picture>
+              <source type="image/webp" srcset="img/transitions-480.webp 480w, img/transitions-800.webp 800w, img/transitions-1200.webp 1200w" sizes="(min-width: 992px) 700px, 100vw">
+              <img src="img/transitions-800.jpg" srcset="img/transitions-480.jpg 480w, img/transitions-800.jpg 800w, img/transitions-1200.jpg 1200w" sizes="(min-width: 992px) 700px, 100vw" width="1200" height="800" alt="Квадрат постепенно превращается в круг" loading="lazy">
+            </picture>
+            <figcaption>Переход между двумя состояниями элемента</figcaption>
+          </figure>
+          <p>Обычно при изменении стилей (например, при наведении мыши) элемент меняется мгновенно. Свойство <code>transition</code> позволяет сделать это изменение плавным: браузер сам посчитает все промежуточные значения.</p>
+          <p>Переход всегда происходит между двумя состояниями — начальным и конечным. Если нужно больше шагов, используют <a href="keyframes.html">@keyframes</a>.</p>
+        </section>
+
+        <section class="content-section js-fade" id="syntax">
+          <h2 class="ui header">Синтаксис</h2>
+          <p>Пример кнопки, которая плавно меняет цвет и немного поднимается при наведении:</p>
+          <pre class="code"><code>.button {
   background-color: #6435c9;
-  transform: translateY(0);
-<span class="code__comment">  /* какое свойство | длительность | плавность | задержка */</span>
-  transition: background-color 0.3s ease, transform 0.2s ease-out;
+  transition: background-color 0.3s ease, transform 0.3s ease;
 }
 
 .button:hover {
   background-color: #00b5ad;
-  transform: translateY(-2px);
+  transform: translateY(-3px);
 }</code></pre>
-</section>
-<section class="section js-reveal" id="properties" aria-labelledby="properties-title">
-<h2 class="ui header section__title" id="properties-title">Свойства перехода</h2>
-<p>Сокращённая запись <code>transition</code> раскладывается на пять отдельных свойств:</p>
-<div class="table-wrap">
-<table class="ui celled striped unstackable table">
-<caption>Подсвойства transition</caption>
-<thead>
-<tr><th scope="col">Свойство</th><th scope="col">Что задаёт</th><th scope="col">По умолчанию</th><th scope="col">Пример</th></tr>
-</thead>
-<tbody>
-<tr><th scope="row"><code>transition-property</code></th><td>Какие свойства анимировать</td><td><code>all</code></td><td><code>opacity, transform</code></td></tr>
-<tr><th scope="row"><code>transition-duration</code></th><td>Длительность перехода</td><td><code>0s</code></td><td><code>250ms</code></td></tr>
-<tr><th scope="row"><code>transition-timing-function</code></th><td>Кривая скорости (easing)</td><td><code>ease</code></td><td><code>cubic-bezier(.2,.8,.2,1)</code></td></tr>
-<tr><th scope="row"><code>transition-delay</code></th><td>Задержка перед стартом</td><td><code>0s</code></td><td><code>100ms</code></td></tr>
-<tr><th scope="row"><code>transition-behavior</code></th><td>Разрешает переходы дискретных свойств (например, <code>display</code>)</td><td><code>normal</code></td><td><code>allow-discrete</code></td></tr>
-</tbody>
-</table>
-</div>
-<p>Обратите внимание: значение <code>transition-duration</code> по умолчанию равно нулю, поэтому без явной длительности переход не будет виден.</p>
-</section>
-<section class="section js-reveal" id="demo" aria-labelledby="demo-title">
-<h2 class="ui header section__title" id="demo-title">Интерактивное демо</h2>
-<p>Наведите курсор на квадраты или нажмите кнопку «Переключить» (удобно на сенсорных экранах). Ползунок меняет длительность через CSS-переменную <code>--tr-duration</code>.</p>
-<div class="demo" data-demo="transitions">
-<div class="demo__stage">
-<div class="tr-demo">
-<div class="tr-demo__cell"><div class="tr-demo__box tr-demo__box--color"></div>background-color</div>
-<div class="tr-demo__cell"><div class="tr-demo__box tr-demo__box--scale"></div>transform: scale</div>
-<div class="tr-demo__cell"><div class="tr-demo__box tr-demo__box--rotate"></div>transform: rotate</div>
-<div class="tr-demo__cell"><div class="tr-demo__box tr-demo__box--radius"></div>border-radius</div>
-<div class="tr-demo__cell"><div class="tr-demo__box tr-demo__box--shadow"></div>box-shadow</div>
-<div class="tr-demo__cell"><div class="tr-demo__box tr-demo__box--opacity"></div>opacity</div>
-</div>
-</div>
-<div class="demo__controls ui form">
-<button class="ui violet button" type="button" data-action="toggle"><i class="exchange icon" aria-hidden="true"></i>Переключить</button>
-<label class="visually-hidden" for="tr-range">Длительность, мс</label>
-<input class="demo__range" id="tr-range" type="range" min="100" max="2000" step="50" value="400">
-<label class="visually-hidden" for="tr-easing">Функция плавности</label>
-<select id="tr-easing" name="tr-easing">
-<option value="ease">ease</option>
-<option value="linear">linear</option>
-<option value="ease-in">ease-in</option>
-<option value="ease-out">ease-out</option>
-<option value="ease-in-out">ease-in-out</option>
-<option value="cubic-bezier(0.68, -0.55, 0.27, 1.55)">back (выход за границы)</option>
-</select>
-</div>
-<p class="demo__output" aria-live="polite">transition-duration: 400ms</p>
-</div>
-</section>
-<section class="section js-reveal" id="animatable" aria-labelledby="animatable-title">
-<h2 class="ui header section__title" id="animatable-title">Что можно (и нельзя) анимировать</h2>
-<p>Переход работает только для <em>интерполируемых</em> значений — тех, между которыми можно вычислить промежуточные точки:</p>
-<ul class="ui list">
-<li>числа и длины: <code>width</code>, <code>margin</code>, <code>font-size</code>, <code>letter-spacing</code>;</li>
-<li>цвета: <code>color</code>, <code>background-color</code>, <code>border-color</code>;</li>
-<li>трансформации и фильтры: <code>transform</code>, <code>filter</code>, <code>backdrop-filter</code>;</li>
-<li>геометрия: <code>clip-path</code>, <code>border-radius</code>, <code>box-shadow</code>.</li>
-</ul>
-<p>Классическая проблема — анимация высоты до <code>auto</code>. Браузер не умеет интерполировать ключевое слово, но есть современный приём с CSS Grid: анимируем <code>grid-template-rows</code> от <code>0fr</code> до <code>1fr</code>.</p>
-<div class="demo" data-demo="height-auto">
-<button class="ui basic violet button" type="button" aria-expanded="false" aria-controls="acc-demo-panel">Показать ответ</button>
-<div class="accordion-demo" id="acc-demo-panel">
-<div class="accordion-demo__inner">
-<p>Контейнер имеет <code>display: grid</code> и <code>grid-template-rows: 0fr</code>, а внутренний блок — <code>overflow: hidden</code>. При открытии значение меняется на <code>1fr</code>, и браузер плавно раскрывает блок ровно до высоты содержимого — без JavaScript-замеров.</p>
-</div>
-</div>
-</div>
-<pre class="code"><code>.panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.4s ease-out; }
-.panel--open { grid-template-rows: 1fr; }
-.panel__inner { overflow: hidden; }</code></pre>
-</section>
-<section class="section js-reveal" id="events" aria-labelledby="events-title">
-<h2 class="ui header section__title" id="events-title">События transitionend и transitionstart</h2>
-<p>JavaScript может узнать, когда переход завершился. Это удобно, например, чтобы удалить элемент из DOM после анимации исчезновения:</p>
-<pre class="code"><code>const toast = document.querySelector('.toast');
-toast.classList.add('toast--hidden');
+          <p>Важно писать <code>transition</code> у обычного состояния, а не у <code>:hover</code>. Тогда анимация будет работать в обе стороны.</p>
+        </section>
 
-toast.addEventListener('transitionend', (event) =&gt; {
-<span class="code__comment">  // событие приходит для каждого свойства отдельно</span>
-  if (event.propertyName === 'opacity') {
-    toast.remove();
-  }
-}, { once: true });</code></pre>
-</section>
-<section class="section js-reveal" id="mistakes" aria-labelledby="mistakes-title">
-<h2 class="ui header section__title" id="mistakes-title">Частые ошибки</h2>
-<div class="ui warning message note">
-<ul class="list">
-<li><strong><code>transition: all</code></strong> — анимирует даже то, что не должно, и может вызвать лишние перерасчёты. Перечисляйте свойства явно.</li>
-<li><strong>Переход только в одну сторону.</strong> Если объявить <code>transition</code> лишь в <code>:hover</code>, возврат будет мгновенным.</li>
-<li><strong>Анимация <code>top/left/width</code></strong> вместо <code>transform</code> — приводит к пересчёту макета на каждом кадре.</li>
-<li><strong>Слишком долгие переходы</strong> — всё, что дольше 500 мс на hover, воспринимается как «тормоза».</li>
-</ul>
-</div>
-</section>
-</main>
-<aside class="sixteen wide mobile sixteen wide tablet five wide computer column page__aside" aria-label="Боковая панель">
-<div class="sidebar">
-<nav class="sidebar__block" aria-label="Содержание страницы">
-<h2 class="ui header sidebar__title"><i class="list ul icon" aria-hidden="true"></i><span class="content">На этой странице</span></h2>
-<ul class="ui list toc">
-<li class="item"><a href="#basics">Что такое CSS transition</a></li>
-<li class="item"><a href="#properties">Свойства перехода</a></li>
-<li class="item"><a href="#demo">Интерактивное демо</a></li>
-<li class="item"><a href="#animatable">Что можно (и нельзя) анимировать</a></li>
-<li class="item"><a href="#events">События transitionend и transitionstart</a></li>
-<li class="item"><a href="#mistakes">Частые ошибки</a></li>
-</ul>
-</nav>
-<section class="sidebar__block sidebar__block--promo">
-<h2 class="ui header sidebar__title"><i class="lightbulb outline icon" aria-hidden="true"></i><span class="content">Совет</span></h2>
-<p class="tip__text">Объявляйте transition на базовом состоянии элемента, а не на :hover — тогда анимация будет работать в обе стороны.</p>
-</section>
-<section class="sidebar__block">
-<h2 class="ui header sidebar__title"><i class="paper plane outline icon" aria-hidden="true"></i><span class="content">Рассылка</span></h2>
-<p>Раз в месяц — подборка свежих приёмов анимации и разборы демо.</p>
-<form class="ui form subscribe-form" action="#" method="post" novalidate>
-<div class="field">
-<label for="subscribe-transitions">E-mail</label>
-<input id="subscribe-transitions" type="email" name="email" placeholder="you@example.com" autocomplete="email">
-</div>
-<button class="ui fluid violet button" type="submit">Подписаться</button>
-<div class="ui success message"><p>Готово! Письмо с подтверждением уже летит к вам.</p></div>
-</form>
-</section>
-</div>
-</aside>
-</div>
-</div>
-<footer class="site-footer">
-<div class="ui container">
-<div class="site-footer__grid">
-<div>
-<h2 class="site-footer__title">Motion Lab</h2>
-<p>Учебный справочник по анимациям и переходам в вебе: CSS transitions, @keyframes, JavaScript-анимации и библиотека GSAP. Сверстан на CSS-фреймворке Semantic UI.</p>
-<div class="site-footer__social">
-<a class="ui circular icon inverted button" href="https://github.com/FAV3R/motion-lab" target="_blank" rel="noopener" aria-label="GitHub"><i class="github icon" aria-hidden="true"></i></a>
-<a class="ui circular icon inverted button" href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram"><i class="telegram plane icon" aria-hidden="true"></i></a>
-<a class="ui circular icon inverted button" href="https://vk.com/" target="_blank" rel="noopener" aria-label="ВКонтакте"><i class="vk icon" aria-hidden="true"></i></a>
-</div>
-</div>
-<nav aria-label="Разделы сайта">
-<h2 class="site-footer__title">Разделы</h2>
-<ul class="site-footer__list">
-<li><a href="transitions.html">Переходы</a></li>
-<li><a href="keyframes.html">Keyframes</a></li>
-<li><a href="javascript.html">JavaScript</a></li>
-<li><a href="gsap.html">GSAP</a></li>
-<li><a href="easing.html">Easing</a></li>
-<li><a href="performance.html">Скорость</a></li>
-<li><a href="comparison.html">Сравнение</a></li>
-<li><a href="gallery.html">Галерея</a></li>
-</ul>
-</nav>
-<div>
-<h2 class="site-footer__title">Документация</h2>
-<ul class="site-footer__list">
-<li><a href="https://developer.mozilla.org/ru/docs/Web/CSS/CSS_transitions" target="_blank" rel="noopener">MDN: CSS transitions</a></li>
-<li><a href="https://developer.mozilla.org/ru/docs/Web/CSS/CSS_animations" target="_blank" rel="noopener">MDN: CSS animations</a></li>
-<li><a href="https://gsap.com/docs/v3/" target="_blank" rel="noopener">GSAP Docs</a></li>
-<li><a href="https://semantic-ui.com/" target="_blank" rel="noopener">Semantic UI</a></li>
-</ul>
-</div>
-<div>
-<h2 class="site-footer__title">Контакты</h2>
-<address>
-<ul class="site-footer__list">
-<li><i class="envelope outline icon" aria-hidden="true"></i><a href="mailto:motionlab@example.com">motionlab@example.com</a></li>
-<li><i class="phone icon" aria-hidden="true"></i><a href="tel:+70000000000">+7 (000) 000-00-00</a></li>
-<li><i class="map marker alternate icon" aria-hidden="true"></i>Учебный проект, 2026</li>
-</ul>
-</address>
-</div>
-</div>
-<div class="site-footer__bottom">
-<p>&copy; 2026 Motion Lab. Автор: Гоглев Игорь Олегович, группа 335. Все иллюстрации созданы для проекта. Тексты распространяются по лицензии CC BY 4.0.</p>
-</div>
-</div>
-</footer>
-<button class="ui circular violet icon button to-top" type="button" aria-label="Наверх"><i class="arrow up icon" aria-hidden="true"></i></button>
+        <section class="content-section js-fade" id="properties">
+          <h2 class="ui header">Свойства перехода</h2>
+          <div class="table-wrapper">
+            <table class="ui celled striped table">
+              <caption>Свойства, из которых состоит transition</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Свойство</th>
+                  <th scope="col">Что делает</th>
+                  <th scope="col">Пример</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>transition-property</code></td>
+                  <td>какое свойство анимировать</td>
+                  <td><code>opacity</code></td>
+                </tr>
+                <tr>
+                  <td><code>transition-duration</code></td>
+                  <td>длительность</td>
+                  <td><code>0.3s</code></td>
+                </tr>
+                <tr>
+                  <td><code>transition-timing-function</code></td>
+                  <td>функция плавности</td>
+                  <td><code>ease-in-out</code></td>
+                </tr>
+                <tr>
+                  <td><code>transition-delay</code></td>
+                  <td>задержка перед началом</td>
+                  <td><code>0.1s</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.5.0/semantic.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="js/main.min.js"></script>
+        <section class="content-section js-fade" id="easing">
+          <h2 class="ui header">Функции плавности</h2>
+          <figure class="content-section__image">
+            <picture>
+              <source type="image/webp" srcset="img/easing-480.webp 480w, img/easing-800.webp 800w, img/easing-1200.webp 1200w" sizes="(min-width: 992px) 700px, 100vw">
+              <img src="img/easing-800.jpg" srcset="img/easing-480.jpg 480w, img/easing-800.jpg 800w, img/easing-1200.jpg 1200w" sizes="(min-width: 992px) 700px, 100vw" width="1200" height="800" alt="Графики функций плавности" loading="lazy">
+            </picture>
+            <figcaption>Разные кривые скорости анимации</figcaption>
+          </figure>
+          <p>Функция плавности (easing) определяет, как меняется скорость анимации. Основные значения:</p>
+          <ul class="ui list">
+            <li><code>linear</code> — одинаковая скорость всё время;</li>
+            <li><code>ease</code> — значение по умолчанию, быстрый старт и медленный конец;</li>
+            <li><code>ease-in</code> — медленное начало;</li>
+            <li><code>ease-out</code> — медленное окончание;</li>
+            <li><code>ease-in-out</code> — медленно в начале и в конце;</li>
+            <li><code>cubic-bezier(x1, y1, x2, y2)</code> — своя кривая, её удобно подбирать на сайте cubic-bezier.com.</li>
+          </ul>
+        </section>
+
+        <section class="content-section js-fade" id="demo">
+          <h2 class="ui header">Пример</h2>
+          <p>Наведите мышку на квадраты. На телефоне можно нажать кнопку.</p>
+          <div class="demo">
+            <div class="demo__row">
+              <div>
+                <div class="box box--color"></div>
+                <span class="demo__label">цвет</span>
+              </div>
+              <div>
+                <div class="box box--scale"></div>
+                <span class="demo__label">размер</span>
+              </div>
+              <div>
+                <div class="box box--rotate"></div>
+                <span class="demo__label">поворот</span>
+              </div>
+            </div>
+            <button class="ui violet button js-toggle-demo" type="button">Переключить</button>
+          </div>
+        </section>
+
+        <section class="content-section js-fade" id="tips">
+          <h2 class="ui header">Частые ошибки</h2>
+          <div class="ui warning message">
+            <ul class="list">
+              <li>Не стоит писать <code>transition: all</code> — лучше перечислить нужные свойства.</li>
+              <li>Свойство <code>display</code> обычным способом не анимируется.</li>
+              <li>Анимация <code>width</code>, <code>top</code>, <code>left</code> работает медленнее, чем <code>transform</code>.</li>
+            </ul>
+          </div>
+        </section>
+      </main>
+
+      <aside class="sixteen wide mobile sixteen wide tablet five wide computer column">
+        <div class="sidebar">
+          <div class="ui segment sidebar__block">
+            <h2 class="ui small header">Содержание</h2>
+            <div class="ui link list">
+              <a class="item" href="#what">Что такое transition</a>
+              <a class="item" href="#syntax">Синтаксис</a>
+              <a class="item" href="#properties">Свойства перехода</a>
+              <a class="item" href="#easing">Функции плавности</a>
+              <a class="item" href="#demo">Пример</a>
+              <a class="item" href="#tips">Частые ошибки</a>
+            </div>
+          </div>
+          <div class="ui segment sidebar__block">
+            <h2 class="ui small header">Полезные ссылки</h2>
+            <div class="ui bulleted link list">
+              <a class="item" href="https://developer.mozilla.org/ru/docs/Web/CSS/CSS_transitions">MDN: CSS-переходы</a>
+              <a class="item" href="https://developer.mozilla.org/ru/docs/Web/CSS/CSS_animations">MDN: CSS-анимации</a>
+              <a class="item" href="https://gsap.com/docs/v3/">Документация GSAP</a>
+              <a class="item" href="https://semantic-ui.com/">Semantic UI</a>
+            </div>
+          </div>
+          <div class="ui segment sidebar__block">
+            <h2 class="ui small header">Подписка на новости</h2>
+            <p>Оставьте e-mail, и я пришлю, когда на сайте появятся новые примеры.</p>
+            <form class="ui form subscribe-form" action="#" method="post" novalidate>
+              <div class="field">
+                <label for="subscribe-email">E-mail</label>
+                <input type="email" id="subscribe-email" name="email" placeholder="example@mail.ru">
+              </div>
+              <button class="ui violet fluid button" type="submit">Подписаться</button>
+              <div class="ui success message">Спасибо за подписку!</div>
+              <div class="ui error message"></div>
+            </form>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="ui inverted vertical segment site-footer">
+    <div class="ui container">
+      <div class="ui stackable inverted divided three column grid">
+        <div class="column">
+          <h2 class="ui inverted small header">О проекте</h2>
+          <p>Учебный сайт про анимации и переходы в веб-разработке. Сделан на CSS-фреймворке Semantic UI с использованием библиотеки GSAP.</p>
+        </div>
+        <div class="column">
+          <h2 class="ui inverted small header">Разделы</h2>
+          <div class="ui inverted link list">
+            <a class="item" href="transitions.html">Переходы</a>
+            <a class="item" href="keyframes.html">Анимации</a>
+            <a class="item" href="javascript.html">JavaScript</a>
+            <a class="item" href="gsap.html">GSAP</a>
+            <a class="item" href="comparison.html">Сравнение</a>
+            <a class="item" href="gallery.html">Галерея</a>
+          </div>
+        </div>
+        <div class="column">
+          <h2 class="ui inverted small header">Контакты</h2>
+          <div class="ui inverted list">
+            <div class="item"><i class="mail icon"></i><div class="content"><a href="mailto:motionlab@example.com">motionlab@example.com</a></div></div>
+            <div class="item"><i class="github icon"></i><div class="content"><a href="https://github.com/FAV3R/motion-lab">github.com/FAV3R</a></div></div>
+          </div>
+        </div>
+      </div>
+      <p class="site-footer__copy">&copy; 2026 Гоглев Игорь Олегович, группа 335. Учебный проект.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.5.0/semantic.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="js/main.min.js"></script>
 </body>
 </html>

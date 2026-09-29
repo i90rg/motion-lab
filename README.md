@@ -2,7 +2,7 @@
 
 **Live-демо:** https://fav3r.github.io/motion-lab/
 
-Учебный многостраничный сайт-справочник по веб-анимации: CSS transitions, `@keyframes`,
+Учебный сайт про веб-анимацию: CSS transitions, `@keyframes`,
 JavaScript (requestAnimationFrame, Web Animations API, IntersectionObserver) и библиотека GSAP.
 Вёрстка выполнена на CSS-фреймворке **Semantic UI** с кастомными стилями по методологии БЭМ.
 
@@ -10,26 +10,24 @@ JavaScript (requestAnimationFrame, Web Animations API, IntersectionObserver) и 
 
 | Файл | Содержание |
 | --- | --- |
-| `index.html` | Главная: зачем нужна анимация, принципы, карточки разделов |
-| `transitions.html` | CSS transitions, таблица свойств, демо, анимация `height: auto` |
-| `keyframes.html` | `@keyframes`, свойства `animation`, `steps()`, scroll-driven анимации |
+| `index.html` | Главная: о сайте, зачем нужна анимация, карточки разделов |
+| `transitions.html` | CSS-переходы: синтаксис, таблица свойств, функции плавности, пример |
+| `keyframes.html` | CSS-анимации: `@keyframes`, свойства `animation`, примеры |
 | `javascript.html` | requestAnimationFrame, Web Animations API, IntersectionObserver |
-| `gsap.html` | GSAP: твины, таймлайны, stagger, ScrollTrigger, видеоурок (RuTube) |
-| `easing.html` | Функции плавности, гонка кривых, кривые GSAP, видеоурок |
-| `performance.html` | Конвейер рендеринга, стоимость свойств, демо `left` vs `transform`, доступность |
-| `comparison.html` | Сравнительная таблица CSS / WAAPI / GSAP, аккордеон, чек-лист |
-| `gallery.html` | Галерея с фильтрами (сайдбар) и модальным окном |
-| `contacts.html` | Форма обратной связи с валидацией, контакты, FAQ |
+| `gsap.html` | GSAP: подключение, методы, таймлайн, ScrollTrigger, видеоурок |
+| `comparison.html` | Сравнительная таблица, производительность, что выбрать |
+| `gallery.html` | Галерея с фильтром и модальным окном |
+| `contacts.html` | Форма обратной связи, контакты, вопросы и ответы |
 
-На каждой странице: `<header>` с логотипом и адаптивным меню (бургер < 992px), `<main>`,
-`<aside>` (оглавление, совет, форма подписки / фильтры), `<footer>`.
+На каждой странице есть `<header>` с логотипом и меню (бургер на экранах меньше 992px), `<main>`,
+`<aside>` (содержание страницы, ссылки, подписка; в галерее — фильтр) и `<footer>`.
 
 ## Технологии
 
 - HTML5 (семантическая разметка, валидна по W3C Nu Validator)
-- CSS3: кастомные стили `css/style.css` (БЭМ, CSS-переменные, Grid/Flexbox, `@keyframes`, `prefers-reduced-motion`)
-- [Semantic UI 2.5](https://semantic-ui.com/) — сетка, меню, карточки, таблицы, формы, аккордеон, вкладки, модальные окна, шаги
-- JavaScript (ES5, без сборки) + jQuery 3.7 (зависимость Semantic UI)
+- CSS3: свои стили в `css/style.css` (БЭМ, переменные, Grid/Flexbox, `@keyframes`)
+- [Semantic UI 2.5](https://semantic-ui.com/) — сетка, меню, карточки, таблицы, формы, аккордеон, модальное окно
+- JavaScript + jQuery 3.7 (нужен для Semantic UI)
 - [GSAP 3.12](https://gsap.com/) + ScrollTrigger
 - Изображения: WebP + JPEG в трёх размерах (480/800/1200), `<picture>`, `srcset`, `sizes`, `loading="lazy"`
 
@@ -38,13 +36,13 @@ JavaScript (requestAnimationFrame, Web Animations API, IntersectionObserver) и 
 Подход **mobile-first**. Контрольные точки совпадают с сеткой Semantic UI:
 
 - мобильные — до 767px (одна колонка, бургер-меню);
-- планшеты — от 768px (сайдбар под контентом в две колонки, сетки по 2–3 элемента);
-- десктопы — от 992px (горизонтальное меню, липкий сайдбар справа).
+- планшеты — от 768px (сайдбар под контентом в две колонки, галерея в 2 колонки);
+- десктопы — от 992px (горизонтальное меню, сайдбар справа, галерея в 3 колонки).
 
 ## Структура
 
 ```
-├── index.html … contacts.html   # 10 страниц
+├── index.html … contacts.html   # 8 страниц
 ├── css/style.css                # исходные кастомные стили
 ├── css/style.min.css            # минифицированная версия (подключена на страницах)
 ├── js/main.js                   # исходный JS

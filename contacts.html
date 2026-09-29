@@ -1,219 +1,189 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Контакты — Motion Lab</title>
-<meta name="description" content="Обратная связь с авторами Motion Lab: форма, контактная информация и ответы на частые вопросы.">
-<meta name="theme-color" content="#6435c9">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.5.0/semantic.min.css">
-<link rel="stylesheet" href="css/style.min.css">
-<script>document.documentElement.classList.add('js');</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Контакты | Motion Lab</title>
+  <meta name="description" content="Контакты автора сайта Motion Lab и форма обратной связи.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.5.0/semantic.min.css">
+  <link rel="stylesheet" href="css/style.min.css">
 </head>
 <body>
-<a class="skip-link" href="#main">Перейти к содержимому</a>
-<div class="progress-bar" aria-hidden="true"></div>
-<header class="site-header">
-<div class="ui container site-header__inner">
-<a class="site-header__logo" href="index.html" aria-label="Motion Lab — на главную">
-<span class="site-header__logo-mark" aria-hidden="true"></span>
-<span class="site-header__logo-text">Motion Lab<small>анимации для веба</small></span>
-</a>
-<button class="ui icon button site-header__burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
-<i class="bars icon" aria-hidden="true"></i>
-</button>
-<nav class="site-nav" id="site-nav" aria-label="Основная навигация">
-<div class="ui secondary menu site-nav__menu">
-<a class="item site-nav__link" href="index.html">Главная</a>
-<a class="item site-nav__link" href="transitions.html">Переходы</a>
-<a class="item site-nav__link" href="keyframes.html">Keyframes</a>
-<a class="item site-nav__link" href="javascript.html">JavaScript</a>
-<a class="item site-nav__link" href="gsap.html">GSAP</a>
-<a class="item site-nav__link" href="easing.html">Easing</a>
-<a class="item site-nav__link" href="performance.html">Скорость</a>
-<a class="item site-nav__link" href="comparison.html">Сравнение</a>
-<a class="item site-nav__link" href="gallery.html">Галерея</a>
-<a class="active item site-nav__link" href="contacts.html" aria-current="page">Контакты</a>
-</div>
-</nav>
-</div>
-</header>
-<div class="hero hero--page">
-<div class="hero__media">
-<picture>
-<source type="image/webp" srcset="img/spiral-480.webp 480w, img/spiral-800.webp 800w, img/spiral-1200.webp 1200w" sizes="100vw">
-<img src="img/spiral-800.jpg" srcset="img/spiral-480.jpg 480w, img/spiral-800.jpg 800w, img/spiral-1200.jpg 1200w" sizes="100vw" width="1200" height="800" alt="" fetchpriority="high" decoding="async">
-</picture>
-</div>
-<div class="ui container hero__content">
-<nav class="ui breadcrumb breadcrumb" aria-label="Хлебные крошки">
-<a class="section" href="index.html">Главная</a>
-<i class="right angle icon divider" aria-hidden="true"></i>
-<span class="active section">Контакты</span>
-</nav>
-<h1 class="ui header hero__title">Контакты</h1>
-<p class="hero__lead">Вопросы, идеи и сообщения об ошибках — мы открыты к обратной связи.</p>
-</div>
-</div>
-<div class="ui container page">
-<div class="ui grid page__layout">
-<main id="main" class="sixteen wide mobile sixteen wide tablet eleven wide computer column page__main">
-<section class="section js-reveal" id="form" aria-labelledby="form-title">
-<h2 class="ui header section__title" id="form-title">Напишите нам</h2>
-<p>Нашли ошибку в примере, хотите предложить тему или задать вопрос по анимации? Заполните форму — ответим в течение двух рабочих дней.</p>
-<form class="ui form contact-form" action="#" method="post" novalidate>
-<div class="two fields">
-<div class="required field">
-<label for="contact-name">Имя</label>
-<input id="contact-name" type="text" name="name" placeholder="Как к вам обращаться" autocomplete="name">
-</div>
-<div class="required field">
-<label for="contact-email">E-mail</label>
-<input id="contact-email" type="email" name="email" placeholder="you@example.com" autocomplete="email">
-</div>
-</div>
-<div class="required field">
-<label for="contact-topic">Тема обращения</label>
-<select id="contact-topic" name="topic" class="ui dropdown">
-<option value="">Выберите тему</option>
-<option value="bug">Ошибка в примере</option>
-<option value="idea">Предложение темы</option>
-<option value="question">Вопрос по анимации</option>
-<option value="other">Другое</option>
-</select>
-</div>
-<fieldset class="grouped fields contact-form__level">
-<legend>Ваш уровень</legend>
-<div class="field"><div class="ui radio checkbox"><input type="radio" id="level-1" name="level" value="beginner" checked><label for="level-1">Начинающий</label></div></div>
-<div class="field"><div class="ui radio checkbox"><input type="radio" id="level-2" name="level" value="middle"><label for="level-2">Уверенный</label></div></div>
-<div class="field"><div class="ui radio checkbox"><input type="radio" id="level-3" name="level" value="pro"><label for="level-3">Профессионал</label></div></div>
-</fieldset>
-<div class="required field">
-<label for="contact-message">Сообщение</label>
-<textarea id="contact-message" name="message" rows="5" placeholder="Опишите вопрос или идею"></textarea>
-</div>
-<div class="required field">
-<div class="ui checkbox">
-<input type="checkbox" id="contact-agree" name="agree">
-<label for="contact-agree">Согласен на обработку персональных данных</label>
-</div>
-</div>
-<button class="ui violet button" type="submit"><i class="paper plane icon" aria-hidden="true"></i>Отправить</button>
-<div class="ui error message"></div>
-<div class="ui success message"><div class="header">Сообщение отправлено</div><p>Спасибо! Мы свяжемся с вами по указанному адресу.</p></div>
-</form>
-</section>
-<section class="section js-reveal" id="info" aria-labelledby="info-title">
-<h2 class="ui header section__title" id="info-title">Контактная информация</h2>
-<div class="ui relaxed list">
-<div class="item"><i class="large envelope outline middle aligned icon" aria-hidden="true"></i><div class="content"><strong class="header">E-mail</strong><a class="description" href="mailto:motionlab@example.com">motionlab@example.com</a></div></div>
-<div class="item"><i class="large telegram plane middle aligned icon" aria-hidden="true"></i><div class="content"><strong class="header">Telegram</strong><a class="description" href="https://t.me/" target="_blank" rel="noopener">@motionlab</a></div></div>
-<div class="item"><i class="large github middle aligned icon" aria-hidden="true"></i><div class="content"><strong class="header">GitHub</strong><a class="description" href="https://github.com/FAV3R/motion-lab" target="_blank" rel="noopener">Исходный код проекта</a></div></div>
-<div class="item"><i class="large clock outline middle aligned icon" aria-hidden="true"></i><div class="content"><strong class="header">Время ответа</strong><p class="description">Пн–Пт, 10:00–18:00 (МСК)</p></div></div>
-</div>
-</section>
-<section class="section js-reveal" id="faq" aria-labelledby="faq-title">
-<h2 class="ui header section__title" id="faq-title">Частые вопросы</h2>
-<div class="ui styled fluid accordion">
-<div class="title"><i class="dropdown icon" aria-hidden="true"></i>Можно ли использовать примеры в своих проектах?</div>
-<div class="content"><p>Да. Код демо распространяется свободно, тексты — по лицензии CC BY 4.0 с указанием источника.</p></div>
-<div class="title"><i class="dropdown icon" aria-hidden="true"></i>Почему на сайте используется Semantic UI?</div>
-<div class="content"><p>Проект выполнен как учебная работа по CSS-фреймворкам. Semantic UI даёт готовые компоненты — сетку, меню, формы, аккордеоны, модальные окна, — а кастомные стили добавляют фирменный вид и анимации.</p></div>
-<div class="title"><i class="dropdown icon" aria-hidden="true"></i>Нужно ли платить за GSAP?</div>
-<div class="content"><p>Нет. С 2025 года GSAP, включая все плагины, бесплатен даже для коммерческого использования.</p></div>
-<div class="title"><i class="dropdown icon" aria-hidden="true"></i>Демо не работают — что делать?</div>
-<div class="content"><p>Проверьте подключение к интернету: библиотеки загружаются с CDN. Также убедитесь, что в системе не включён режим «Уменьшить движение» — в нём часть анимаций намеренно отключена.</p></div>
-</div>
-</section>
-</main>
-<aside class="sixteen wide mobile sixteen wide tablet five wide computer column page__aside" aria-label="Боковая панель">
-<div class="sidebar">
-<nav class="sidebar__block" aria-label="Содержание страницы">
-<h2 class="ui header sidebar__title"><i class="list ul icon" aria-hidden="true"></i><span class="content">На этой странице</span></h2>
-<ul class="ui list toc">
-<li class="item"><a href="#form">Напишите нам</a></li>
-<li class="item"><a href="#info">Контактная информация</a></li>
-<li class="item"><a href="#faq">Частые вопросы</a></li>
-</ul>
-</nav>
-<section class="sidebar__block sidebar__block--promo">
-<h2 class="ui header sidebar__title"><i class="lightbulb outline icon" aria-hidden="true"></i><span class="content">Консультации</span></h2>
-<p class="tip__text">Каждую пятницу в 18:00 (МСК) проводим онлайн-разбор анимаций из присланных работ. Ссылка приходит подписчикам рассылки.</p>
-</section>
-<section class="sidebar__block">
-<h2 class="ui header sidebar__title"><i class="paper plane outline icon" aria-hidden="true"></i><span class="content">Рассылка</span></h2>
-<p>Раз в месяц — подборка свежих приёмов анимации и разборы демо.</p>
-<form class="ui form subscribe-form" action="#" method="post" novalidate>
-<div class="field">
-<label for="subscribe-contacts">E-mail</label>
-<input id="subscribe-contacts" type="email" name="email" placeholder="you@example.com" autocomplete="email">
-</div>
-<button class="ui fluid violet button" type="submit">Подписаться</button>
-<div class="ui success message"><p>Готово! Письмо с подтверждением уже летит к вам.</p></div>
-</form>
-</section>
-</div>
-</aside>
-</div>
-</div>
-<footer class="site-footer">
-<div class="ui container">
-<div class="site-footer__grid">
-<div>
-<h2 class="site-footer__title">Motion Lab</h2>
-<p>Учебный справочник по анимациям и переходам в вебе: CSS transitions, @keyframes, JavaScript-анимации и библиотека GSAP. Сверстан на CSS-фреймворке Semantic UI.</p>
-<div class="site-footer__social">
-<a class="ui circular icon inverted button" href="https://github.com/FAV3R/motion-lab" target="_blank" rel="noopener" aria-label="GitHub"><i class="github icon" aria-hidden="true"></i></a>
-<a class="ui circular icon inverted button" href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram"><i class="telegram plane icon" aria-hidden="true"></i></a>
-<a class="ui circular icon inverted button" href="https://vk.com/" target="_blank" rel="noopener" aria-label="ВКонтакте"><i class="vk icon" aria-hidden="true"></i></a>
-</div>
-</div>
-<nav aria-label="Разделы сайта">
-<h2 class="site-footer__title">Разделы</h2>
-<ul class="site-footer__list">
-<li><a href="transitions.html">Переходы</a></li>
-<li><a href="keyframes.html">Keyframes</a></li>
-<li><a href="javascript.html">JavaScript</a></li>
-<li><a href="gsap.html">GSAP</a></li>
-<li><a href="easing.html">Easing</a></li>
-<li><a href="performance.html">Скорость</a></li>
-<li><a href="comparison.html">Сравнение</a></li>
-<li><a href="gallery.html">Галерея</a></li>
-</ul>
-</nav>
-<div>
-<h2 class="site-footer__title">Документация</h2>
-<ul class="site-footer__list">
-<li><a href="https://developer.mozilla.org/ru/docs/Web/CSS/CSS_transitions" target="_blank" rel="noopener">MDN: CSS transitions</a></li>
-<li><a href="https://developer.mozilla.org/ru/docs/Web/CSS/CSS_animations" target="_blank" rel="noopener">MDN: CSS animations</a></li>
-<li><a href="https://gsap.com/docs/v3/" target="_blank" rel="noopener">GSAP Docs</a></li>
-<li><a href="https://semantic-ui.com/" target="_blank" rel="noopener">Semantic UI</a></li>
-</ul>
-</div>
-<div>
-<h2 class="site-footer__title">Контакты</h2>
-<address>
-<ul class="site-footer__list">
-<li><i class="envelope outline icon" aria-hidden="true"></i><a href="mailto:motionlab@example.com">motionlab@example.com</a></li>
-<li><i class="phone icon" aria-hidden="true"></i><a href="tel:+70000000000">+7 (000) 000-00-00</a></li>
-<li><i class="map marker alternate icon" aria-hidden="true"></i>Учебный проект, 2026</li>
-</ul>
-</address>
-</div>
-</div>
-<div class="site-footer__bottom">
-<p>&copy; 2026 Motion Lab. Автор: Гоглев Игорь Олегович, группа 335. Все иллюстрации созданы для проекта. Тексты распространяются по лицензии CC BY 4.0.</p>
-</div>
-</div>
-</footer>
-<button class="ui circular violet icon button to-top" type="button" aria-label="Наверх"><i class="arrow up icon" aria-hidden="true"></i></button>
+  <header class="site-header">
+    <div class="ui container">
+      <div class="site-header__top">
+        <a class="site-header__logo" href="index.html">Motion Lab</a>
+        <button class="ui inverted basic icon button site-header__toggle" type="button" aria-label="Открыть меню" aria-expanded="false">
+          <i class="bars icon"></i>
+        </button>
+      </div>
+      <nav class="site-header__nav" aria-label="Главное меню">
+        <div class="ui secondary inverted menu site-header__menu">
+          <a class="item" href="index.html">Главная</a>
+          <a class="item" href="transitions.html">Переходы</a>
+          <a class="item" href="keyframes.html">Анимации</a>
+          <a class="item" href="javascript.html">JavaScript</a>
+          <a class="item" href="gsap.html">GSAP</a>
+          <a class="item" href="comparison.html">Сравнение</a>
+          <a class="item" href="gallery.html">Галерея</a>
+          <a class="active item" href="contacts.html" aria-current="page">Контакты</a>
+        </div>
+      </nav>
+    </div>
+  </header>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.5.0/semantic.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="js/main.min.js"></script>
+  <div class="ui container page">
+    <div class="ui grid">
+      <main class="sixteen wide mobile sixteen wide tablet eleven wide computer column">
+        <h1 class="ui header page__title">Контакты</h1>
+        <p class="page__lead">Если вы нашли ошибку или хотите что-то предложить — напишите мне.</p>
+
+        <section class="content-section js-fade" id="form">
+          <h2 class="ui header">Форма обратной связи</h2>
+          <form class="ui form contact-form" action="#" method="post" novalidate>
+            <div class="two fields">
+              <div class="field">
+                <label for="contact-name">Имя</label>
+                <input type="text" id="contact-name" name="name" placeholder="Ваше имя">
+              </div>
+              <div class="field">
+                <label for="contact-email">E-mail</label>
+                <input type="email" id="contact-email" name="email" placeholder="example@mail.ru">
+              </div>
+            </div>
+            <div class="field">
+              <label for="contact-topic">Тема</label>
+              <select id="contact-topic" name="topic" class="ui dropdown">
+                <option value="question">Вопрос</option>
+                <option value="error">Ошибка на сайте</option>
+                <option value="idea">Предложение</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="contact-message">Сообщение</label>
+              <textarea id="contact-message" name="message" rows="5"></textarea>
+            </div>
+            <div class="field">
+              <div class="ui checkbox">
+                <input type="checkbox" id="contact-agree" name="agree">
+                <label for="contact-agree">Согласен на обработку персональных данных</label>
+              </div>
+            </div>
+            <button class="ui violet button" type="submit">Отправить</button>
+            <div class="ui success message">Сообщение отправлено. Спасибо!</div>
+            <div class="ui error message"></div>
+          </form>
+        </section>
+
+        <section class="content-section js-fade" id="info">
+          <h2 class="ui header">Как со мной связаться</h2>
+          <div class="ui list">
+            <div class="item">
+              <i class="mail icon"></i>
+              <div class="content"><a href="mailto:motionlab@example.com">motionlab@example.com</a></div>
+            </div>
+            <div class="item">
+              <i class="github icon"></i>
+              <div class="content"><a href="https://github.com/FAV3R/motion-lab">github.com/FAV3R/motion-lab</a></div>
+            </div>
+            <div class="item">
+              <i class="user icon"></i>
+              <div class="content">Гоглев Игорь Олегович, группа 335</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section js-fade" id="faq">
+          <h2 class="ui header">Вопросы и ответы</h2>
+          <div class="ui styled fluid accordion">
+            <div class="title"><i class="dropdown icon"></i>Почему выбран Semantic UI?</div>
+            <div class="content">
+              <p>Этот фреймворк был выбран по варианту задания. В нём много готовых компонентов: сетка, меню, формы, карточки, аккордеон, модальные окна.</p>
+            </div>
+            <div class="title"><i class="dropdown icon"></i>Можно ли использовать примеры кода?</div>
+            <div class="content">
+              <p>Да, все примеры можно свободно копировать и использовать.</p>
+            </div>
+            <div class="title"><i class="dropdown icon"></i>Почему не работают примеры?</div>
+            <div class="content">
+              <p>Библиотеки подключаются через интернет (CDN), поэтому без подключения к сети часть примеров работать не будет.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <aside class="sixteen wide mobile sixteen wide tablet five wide computer column">
+        <div class="sidebar">
+          <div class="ui segment sidebar__block">
+            <h2 class="ui small header">Содержание</h2>
+            <div class="ui link list">
+              <a class="item" href="#form">Форма обратной связи</a>
+              <a class="item" href="#info">Как со мной связаться</a>
+              <a class="item" href="#faq">Вопросы и ответы</a>
+            </div>
+          </div>
+          <div class="ui segment sidebar__block">
+            <h2 class="ui small header">Полезные ссылки</h2>
+            <div class="ui bulleted link list">
+              <a class="item" href="https://developer.mozilla.org/ru/docs/Web/CSS/CSS_transitions">MDN: CSS-переходы</a>
+              <a class="item" href="https://developer.mozilla.org/ru/docs/Web/CSS/CSS_animations">MDN: CSS-анимации</a>
+              <a class="item" href="https://gsap.com/docs/v3/">Документация GSAP</a>
+              <a class="item" href="https://semantic-ui.com/">Semantic UI</a>
+            </div>
+          </div>
+          <div class="ui segment sidebar__block">
+            <h2 class="ui small header">Подписка на новости</h2>
+            <p>Оставьте e-mail, и я пришлю, когда на сайте появятся новые примеры.</p>
+            <form class="ui form subscribe-form" action="#" method="post" novalidate>
+              <div class="field">
+                <label for="subscribe-email">E-mail</label>
+                <input type="email" id="subscribe-email" name="email" placeholder="example@mail.ru">
+              </div>
+              <button class="ui violet fluid button" type="submit">Подписаться</button>
+              <div class="ui success message">Спасибо за подписку!</div>
+              <div class="ui error message"></div>
+            </form>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="ui inverted vertical segment site-footer">
+    <div class="ui container">
+      <div class="ui stackable inverted divided three column grid">
+        <div class="column">
+          <h2 class="ui inverted small header">О проекте</h2>
+          <p>Учебный сайт про анимации и переходы в веб-разработке. Сделан на CSS-фреймворке Semantic UI с использованием библиотеки GSAP.</p>
+        </div>
+        <div class="column">
+          <h2 class="ui inverted small header">Разделы</h2>
+          <div class="ui inverted link list">
+            <a class="item" href="transitions.html">Переходы</a>
+            <a class="item" href="keyframes.html">Анимации</a>
+            <a class="item" href="javascript.html">JavaScript</a>
+            <a class="item" href="gsap.html">GSAP</a>
+            <a class="item" href="comparison.html">Сравнение</a>
+            <a class="item" href="gallery.html">Галерея</a>
+          </div>
+        </div>
+        <div class="column">
+          <h2 class="ui inverted small header">Контакты</h2>
+          <div class="ui inverted list">
+            <div class="item"><i class="mail icon"></i><div class="content"><a href="mailto:motionlab@example.com">motionlab@example.com</a></div></div>
+            <div class="item"><i class="github icon"></i><div class="content"><a href="https://github.com/FAV3R/motion-lab">github.com/FAV3R</a></div></div>
+          </div>
+        </div>
+      </div>
+      <p class="site-footer__copy">&copy; 2026 Гоглев Игорь Олегович, группа 335. Учебный проект.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.5.0/semantic.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="js/main.min.js"></script>
 </body>
 </html>
