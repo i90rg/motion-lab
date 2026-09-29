@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Функции плавности (easing) — Motion Lab</title>
+<meta name="description" content="Функции плавности в CSS и GSAP: cubic-bezier, linear(), таблица стандартных кривых и интерактивная гонка.">
+<meta name="theme-color" content="#6435c9">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.5.0/semantic.min.css">
+<link rel="stylesheet" href="css/style.min.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+<div class="progress-bar" aria-hidden="true"></div>
+<header class="site-header">
+<div class="ui container site-header__inner">
+<a class="site-header__logo" href="index.html" aria-label="Motion Lab — на главную">
+<span class="site-header__logo-mark" aria-hidden="true"></span>
+<span class="site-header__logo-text">Motion Lab<small>анимации для веба</small></span>
+</a>
+<button class="ui icon button site-header__burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
+<i class="bars icon" aria-hidden="true"></i>
+</button>
+<nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+<div class="ui secondary menu site-nav__menu">
+<a class="item site-nav__link" href="index.html">Главная</a>
+<a class="item site-nav__link" href="transitions.html">Переходы</a>
+<a class="item site-nav__link" href="keyframes.html">Keyframes</a>
+<a class="item site-nav__link" href="javascript.html">JavaScript</a>
+<a class="item site-nav__link" href="gsap.html">GSAP</a>
+<a class="active item site-nav__link" href="easing.html" aria-current="page">Easing</a>
+<a class="item site-nav__link" href="performance.html">Скорость</a>
+<a class="item site-nav__link" href="comparison.html">Сравнение</a>
+<a class="item site-nav__link" href="gallery.html">Галерея</a>
+<a class="item site-nav__link" href="contacts.html">Контакты</a>
+</div>
+</nav>
+</div>
+</header>
+<div class="hero hero--page">
+<div class="hero__media">
+<picture>
+<source type="image/webp" srcset="img/easing-480.webp 480w, img/easing-800.webp 800w, img/easing-1200.webp 1200w" sizes="100vw">
+<img src="img/easing-800.jpg" srcset="img/easing-480.jpg 480w, img/easing-800.jpg 800w, img/easing-1200.jpg 1200w" sizes="100vw" width="1200" height="800" alt="" fetchpriority="high" decoding="async">
+</picture>
+</div>
+<div class="ui container hero__content">
+<nav class="ui breadcrumb breadcrumb" aria-label="Хлебные крошки">
+<a class="section" href="index.html">Главная</a>
+<i class="right angle icon divider" aria-hidden="true"></i>
+<span class="active section">Easing</span>
+</nav>
+<h1 class="ui header hero__title">Easing: характер движения</h1>
+<p class="hero__lead">Одинаковая длительность, разное ощущение. Разбираемся, как кривые скорости делают анимацию живой.</p>
+</div>
+</div>
+<div class="ui container page">
+<div class="ui grid page__layout">
+<main id="main" class="sixteen wide mobile sixteen wide tablet eleven wide computer column page__main">
+<section class="section js-reveal" id="what" aria-labelledby="what-title">
+<h2 class="ui header section__title" id="what-title">Что такое функция плавности</h2>
+<figure class="section__figure">
+<picture>
+<source type="image/webp" srcset="img/easing-480.webp 480w, img/easing-800.webp 800w, img/easing-1200.webp 1200w" sizes="(min-width: 1200px) 760px, (min-width: 992px) 620px, calc(100vw - 32px)">
+<img src="img/easing-800.jpg" srcset="img/easing-480.jpg 480w, img/easing-800.jpg 800w, img/easing-1200.jpg 1200w" sizes="(min-width: 1200px) 760px, (min-width: 992px) 620px, calc(100vw - 32px)" width="1200" height="800" alt="Графики нескольких функций плавности" loading="lazy" decoding="async">
+</picture>
+<figcaption class="section__caption">Кривая показывает, как прогресс анимации зависит от времени</figcaption>
+</figure>
+<p>Функция плавности (easing) описывает, как меняется <em>скорость</em> анимации во времени. По горизонтали на графике — время от 0 до 1, по вертикали — прогресс. Прямая линия означает постоянную скорость, изогнутая — ускорение или замедление.</p>
+<p>В реальном мире объекты не начинают и не прекращают движение мгновенно: у них есть масса и инерция. Поэтому <code>linear</code> выглядит механически, а кривые с замедлением воспринимаются естественно.</p>
+</section>
+<section class="section js-reveal" id="keywords" aria-labelledby="keywords-title">
+<h2 class="ui header section__title" id="keywords-title">Стандартные кривые</h2>
+<div class="table-wrap">
+<table class="ui celled striped unstackable table">
+<caption>Функции плавности CSS и их применение</caption>
+<thead><tr><th scope="col">Функция</th><th scope="col">Эквивалент cubic-bezier</th><th scope="col">Характер</th><th scope="col">Когда использовать</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>linear</code></th><td><code>0, 0, 1, 1</code></td><td>Постоянная скорость</td><td>Вращение спиннера, прогресс-бар, цветовые циклы</td></tr>
+<tr><th scope="row"><code>ease</code></th><td><code>0.25, 0.1, 0.25, 1</code></td><td>Быстрый разгон, долгое торможение</td><td>Универсальное значение по умолчанию</td></tr>
+<tr><th scope="row"><code>ease-in</code></th><td><code>0.42, 0, 1, 1</code></td><td>Медленный старт</td><td>Элемент уходит с экрана</td></tr>
+<tr><th scope="row"><code>ease-out</code></th><td><code>0, 0, 0.58, 1</code></td><td>Мягкая остановка</td><td>Появление элементов, ответ на действие</td></tr>
+<tr><th scope="row"><code>ease-in-out</code></th><td><code>0.42, 0, 0.58, 1</code></td><td>Симметричное ускорение и торможение</td><td>Перемещение внутри экрана</td></tr>
+<tr><th scope="row">back-out</th><td><code>0.34, 1.56, 0.64, 1</code></td><td>Перелёт с возвратом</td><td>Игривые кнопки, всплывающие бейджи</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="section js-reveal" id="race" aria-labelledby="race-title">
+<h2 class="ui header section__title" id="race-title">Гонка кривых</h2>
+<p>Все шарики проходят одинаковое расстояние за одинаковое время — 1,6 с. Разница только в функции плавности. Последнюю дорожку можно настроить: введите четыре числа кривой Безье.</p>
+<div class="demo" data-demo="easing-race">
+<div class="track"><span class="track__ball" data-easing="linear"></span><span class="track__label">linear</span></div>
+<div class="track"><span class="track__ball track__ball--accent" data-easing="ease"></span><span class="track__label">ease</span></div>
+<div class="track"><span class="track__ball track__ball--warm" data-easing="ease-in"></span><span class="track__label">ease-in</span></div>
+<div class="track"><span class="track__ball track__ball--green" data-easing="ease-out"></span><span class="track__label">ease-out</span></div>
+<div class="track"><span class="track__ball track__ball--danger" data-easing="custom"></span><span class="track__label">custom</span></div>
+<div class="demo__controls ui form">
+<button class="ui violet button" type="button" data-action="race"><i class="flag checkered icon" aria-hidden="true"></i>Старт / назад</button>
+<div class="field">
+<label class="visually-hidden" for="custom-bezier">Параметры cubic-bezier</label>
+<input id="custom-bezier" name="custom-bezier" type="text" value="0.68, -0.55, 0.27, 1.55" inputmode="decimal">
+</div>
+</div>
+<p class="demo__output" aria-live="polite">cubic-bezier(0.68, -0.55, 0.27, 1.55)</p>
+</div>
+</section>
+<section class="section js-reveal" id="gsap-eases" aria-labelledby="gsap-eases-title">
+<h2 class="ui header section__title" id="gsap-eases-title">Кривые GSAP</h2>
+<p>GSAP предлагает собственный набор именованных кривых с понятной «силой»: от <code>power1</code> (мягкая) до <code>power4</code> (резкая), а также физически правдоподобные <code>elastic</code> и <code>bounce</code>, которые невозможно описать одной кривой Безье.</p>
+<div class="demo" data-demo="gsap-ease">
+<div class="track"><span class="track__ball track__ball--accent"></span></div>
+<div class="demo__controls ui form">
+<label class="visually-hidden" for="gsap-ease">Кривая GSAP</label>
+<select id="gsap-ease" name="gsap-ease">
+<option value="power1.out">power1.out</option>
+<option value="power3.inOut">power3.inOut</option>
+<option value="expo.out">expo.out</option>
+<option value="back.out(1.7)">back.out(1.7)</option>
+<option value="elastic.out(1, 0.3)">elastic.out(1, 0.3)</option>
+<option value="bounce.out">bounce.out</option>
+<option value="steps(6)">steps(6)</option>
+<option value="sine.inOut">sine.inOut</option>
+</select>
+<button class="ui violet button" type="button" data-action="run"><i class="play icon" aria-hidden="true"></i>Запустить</button>
+</div>
+</div>
+</section>
+<section class="section js-reveal" id="linear-fn" aria-labelledby="linear-fn-title">
+<h2 class="ui header section__title" id="linear-fn-title">Функция linear() — пружины на чистом CSS</h2>
+<p>Новая CSS-функция <code>linear()</code> принимает список точек и строит по ним ломаную кривую. Если точек много, можно приблизить любую форму — даже упругий отскок, для которого раньше требовался JavaScript.</p>
+<pre class="code"><code>.toast {
+  transition: transform 0.8s linear(
+    0, 0.22 7%, 0.69 16%, 1.07 26%, 1.2 32%, 1.14 40%,
+    0.98 52%, 0.96 60%, 1.01 74%, 1
+  );
+}</code></pre>
+</section>
+<section class="section js-reveal" id="video" aria-labelledby="video-title">
+<h2 class="ui header section__title" id="video-title">Видеоурок: функции плавности в GSAP</h2>
+<figure class="video">
+<div class="video__frame">
+<iframe src="https://rutube.ru/play/embed/f2e481f6a815d26f8290ef3cc4319588" title="Видеоурок: GSAP Tutorial For Total Beginners — Easing Functions" loading="lazy" allow="clipboard-write; autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+</div>
+<figcaption class="video__caption">Разбор свойства ease в GSAP для начинающих (RuTube)</figcaption>
+</figure>
+</section>
+</main>
+<aside class="sixteen wide mobile sixteen wide tablet five wide computer column page__aside" aria-label="Боковая панель">
+<div class="sidebar">
+<nav class="sidebar__block" aria-label="Содержание страницы">
+<h2 class="ui header sidebar__title"><i class="list ul icon" aria-hidden="true"></i><span class="content">На этой странице</span></h2>
+<ul class="ui list toc">
+<li class="item"><a href="#what">Что такое функция плавности</a></li>
+<li class="item"><a href="#keywords">Стандартные кривые</a></li>
+<li class="item"><a href="#race">Гонка кривых</a></li>
+<li class="item"><a href="#gsap-eases">Кривые GSAP</a></li>
+<li class="item"><a href="#linear-fn">Функция linear() — пружины на чистом CSS</a></li>
+<li class="item"><a href="#video">Видеоурок: функции плавности в GSAP</a></li>
+</ul>
+</nav>
+<section class="sidebar__block sidebar__block--promo">
+<h2 class="ui header sidebar__title"><i class="lightbulb outline icon" aria-hidden="true"></i><span class="content">Совет</span></h2>
+<p class="tip__text">Для интерфейсов почти всегда подходит ease-out. Кривые с «перелётом» (back, elastic) используйте дозированно — они быстро утомляют.</p>
+</section>
+<section class="sidebar__block">
+<h2 class="ui header sidebar__title"><i class="paper plane outline icon" aria-hidden="true"></i><span class="content">Рассылка</span></h2>
+<p>Раз в месяц — подборка свежих приёмов анимации и разборы демо.</p>
+<form class="ui form subscribe-form" action="#" method="post" novalidate>
+<div class="field">
+<label for="subscribe-easing">E-mail</label>
+<input id="subscribe-easing" type="email" name="email" placeholder="you@example.com" autocomplete="email">
+</div>
+<button class="ui fluid violet button" type="submit">Подписаться</button>
+<div class="ui success message"><p>Готово! Письмо с подтверждением уже летит к вам.</p></div>
+</form>
+</section>
+</div>
+</aside>
+</div>
+</div>
+<footer class="site-footer">
+<div class="ui container">
+<div class="site-footer__grid">
+<div>
+<h2 class="site-footer__title">Motion Lab</h2>
+<p>Учебный справочник по анимациям и переходам в вебе: CSS transitions, @keyframes, JavaScript-анимации и библиотека GSAP. Сверстан на CSS-фреймворке Semantic UI.</p>
+<div class="site-footer__social">
+<a class="ui circular icon inverted button" href="https://github.com/FAV3R/motion-lab" target="_blank" rel="noopener" aria-label="GitHub"><i class="github icon" aria-hidden="true"></i></a>
+<a class="ui circular icon inverted button" href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram"><i class="telegram plane icon" aria-hidden="true"></i></a>
+<a class="ui circular icon inverted button" href="https://vk.com/" target="_blank" rel="noopener" aria-label="ВКонтакте"><i class="vk icon" aria-hidden="true"></i></a>
+</div>
+</div>
+<nav aria-label="Разделы сайта">
+<h2 class="site-footer__title">Разделы</h2>
+<ul class="site-footer__list">
+<li><a href="transitions.html">Переходы</a></li>
+<li><a href="keyframes.html">Keyframes</a></li>
+<li><a href="javascript.html">JavaScript</a></li>
+<li><a href="gsap.html">GSAP</a></li>
+<li><a href="easing.html">Easing</a></li>
+<li><a href="performance.html">Скорость</a></li>
+<li><a href="comparison.html">Сравнение</a></li>
+<li><a href="gallery.html">Галерея</a></li>
+</ul>
+</nav>
+<div>
+<h2 class="site-footer__title">Документация</h2>
+<ul class="site-footer__list">
+<li><a href="https://developer.mozilla.org/ru/docs/Web/CSS/CSS_transitions" target="_blank" rel="noopener">MDN: CSS transitions</a></li>
+<li><a href="https://developer.mozilla.org/ru/docs/Web/CSS/CSS_animations" target="_blank" rel="noopener">MDN: CSS animations</a></li>
+<li><a href="https://gsap.com/docs/v3/" target="_blank" rel="noopener">GSAP Docs</a></li>
+<li><a href="https://semantic-ui.com/" target="_blank" rel="noopener">Semantic UI</a></li>
+</ul>
+</div>
+<div>
+<h2 class="site-footer__title">Контакты</h2>
+<address>
+<ul class="site-footer__list">
+<li><i class="envelope outline icon" aria-hidden="true"></i><a href="mailto:motionlab@example.com">motionlab@example.com</a></li>
+<li><i class="phone icon" aria-hidden="true"></i><a href="tel:+70000000000">+7 (000) 000-00-00</a></li>
+<li><i class="map marker alternate icon" aria-hidden="true"></i>Учебный проект, 2026</li>
+</ul>
+</address>
+</div>
+</div>
+<div class="site-footer__bottom">
+<p>&copy; 2026 Motion Lab. Автор: Гоглев Игорь Олегович, группа 335. Все иллюстрации созданы для проекта. Тексты распространяются по лицензии CC BY 4.0.</p>
+</div>
+</div>
+</footer>
+<button class="ui circular violet icon button to-top" type="button" aria-label="Наверх"><i class="arrow up icon" aria-hidden="true"></i></button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.5.0/semantic.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/main.min.js"></script>
+</body>
+</html>

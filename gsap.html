@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GSAP — Motion Lab</title>
+<meta name="description" content="Библиотека GSAP: твины, таймлайны, stagger, ScrollTrigger, плагины и видеоурок.">
+<meta name="theme-color" content="#6435c9">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.5.0/semantic.min.css">
+<link rel="stylesheet" href="css/style.min.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+<div class="progress-bar" aria-hidden="true"></div>
+<header class="site-header">
+<div class="ui container site-header__inner">
+<a class="site-header__logo" href="index.html" aria-label="Motion Lab — на главную">
+<span class="site-header__logo-mark" aria-hidden="true"></span>
+<span class="site-header__logo-text">Motion Lab<small>анимации для веба</small></span>
+</a>
+<button class="ui icon button site-header__burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
+<i class="bars icon" aria-hidden="true"></i>
+</button>
+<nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+<div class="ui secondary menu site-nav__menu">
+<a class="item site-nav__link" href="index.html">Главная</a>
+<a class="item site-nav__link" href="transitions.html">Переходы</a>
+<a class="item site-nav__link" href="keyframes.html">Keyframes</a>
+<a class="item site-nav__link" href="javascript.html">JavaScript</a>
+<a class="active item site-nav__link" href="gsap.html" aria-current="page">GSAP</a>
+<a class="item site-nav__link" href="easing.html">Easing</a>
+<a class="item site-nav__link" href="performance.html">Скорость</a>
+<a class="item site-nav__link" href="comparison.html">Сравнение</a>
+<a class="item site-nav__link" href="gallery.html">Галерея</a>
+<a class="item site-nav__link" href="contacts.html">Контакты</a>
+</div>
+</nav>
+</div>
+</header>
+<div class="hero hero--page">
+<div class="hero__media">
+<picture>
+<source type="image/webp" srcset="img/gsap-480.webp 480w, img/gsap-800.webp 800w, img/gsap-1200.webp 1200w" sizes="100vw">
+<img src="img/gsap-800.jpg" srcset="img/gsap-480.jpg 480w, img/gsap-800.jpg 800w, img/gsap-1200.jpg 1200w" sizes="100vw" width="1200" height="800" alt="" fetchpriority="high" decoding="async">
+</picture>
+</div>
+<div class="ui container hero__content">
+<nav class="ui breadcrumb breadcrumb" aria-label="Хлебные крошки">
+<a class="section" href="index.html">Главная</a>
+<i class="right angle icon divider" aria-hidden="true"></i>
+<span class="active section">GSAP</span>
+</nav>
+<h1 class="ui header hero__title">GSAP — анимации профессионального уровня</h1>
+<p class="hero__lead">Твины, таймлайны и ScrollTrigger: как устроена самая популярная библиотека веб-анимации.</p>
+</div>
+</div>
+<div class="ui container page">
+<div class="ui grid page__layout">
+<main id="main" class="sixteen wide mobile sixteen wide tablet eleven wide computer column page__main">
+<section class="section js-reveal" id="intro" aria-labelledby="intro-title">
+<h2 class="ui header section__title" id="intro-title">Что такое GSAP</h2>
+<figure class="section__figure">
+<picture>
+<source type="image/webp" srcset="img/gsap-480.webp 480w, img/gsap-800.webp 800w, img/gsap-1200.webp 1200w" sizes="(min-width: 1200px) 760px, (min-width: 992px) 620px, calc(100vw - 32px)">
+<img src="img/gsap-800.jpg" srcset="img/gsap-480.jpg 480w, img/gsap-800.jpg 800w, img/gsap-1200.jpg 1200w" sizes="(min-width: 1200px) 760px, (min-width: 992px) 620px, calc(100vw - 32px)" width="1200" height="800" alt="Полосы таймлайна со смещёнными стартами" loading="lazy" decoding="async">
+</picture>
+<figcaption class="section__caption">Таймлайн GSAP: твины можно накладывать, сдвигать и синхронизировать</figcaption>
+</figure>
+<p><strong>GSAP</strong> (GreenSock Animation Platform) — самая известная JavaScript-библиотека для профессиональной веб-анимации. Она умеет анимировать любые числовые свойства: CSS, SVG-атрибуты, свойства объектов Canvas и Three.js. Главные преимущества — предсказуемый API, точные таймлайны и одинаковое поведение во всех браузерах.</p>
+<p>С 2025 года GSAP и все его плагины (включая ранее платные SplitText и MorphSVG) распространяются бесплатно, в том числе для коммерческих проектов.</p>
+</section>
+<section class="section js-reveal" id="install" aria-labelledby="install-title">
+<h2 class="ui header section__title" id="install-title">Подключение</h2>
+<div class="ui top attached tabular menu" role="tablist">
+<a class="active item" data-tab="cdn" role="tab" tabindex="0">CDN</a>
+<a class="item" data-tab="npm" role="tab" tabindex="0">npm</a>
+<a class="item" data-tab="module" role="tab" tabindex="0">ES-модуль</a>
+</div>
+<div class="ui bottom attached active tab segment" data-tab="cdn" role="tabpanel">
+<pre class="code"><code>&lt;script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"&gt;&lt;/script&gt;</code></pre>
+</div>
+<div class="ui bottom attached tab segment" data-tab="npm" role="tabpanel">
+<pre class="code"><code>npm install gsap</code></pre>
+</div>
+<div class="ui bottom attached tab segment" data-tab="module" role="tabpanel">
+<pre class="code"><code>import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);</code></pre>
+</div>
+</section>
+<section class="section js-reveal" id="tweens" aria-labelledby="tweens-title">
+<h2 class="ui header section__title" id="tweens-title">Твины: to, from, fromTo, set</h2>
+<p>Базовая единица GSAP — <em>твин</em> (tween, от in-between): анимация одного или нескольких свойств у набора элементов.</p>
+<pre class="code"><code>gsap.to('.box', { x: 200, rotation: 360, duration: 1 });        // из текущего в указанное
+gsap.from('.title', { y: 50, opacity: 0, duration: 0.8 });       // из указанного в текущее
+gsap.fromTo('.bar', { scaleX: 0 }, { scaleX: 1, ease: 'power2.out' });
+gsap.set('.card', { transformOrigin: '50% 100%' });              // мгновенно
+
+<span class="code__comment">// короткие псевдонимы трансформаций:</span>
+<span class="code__comment">// x, y, scale, rotation, skewX, xPercent, yPercent</span></code></pre>
+</section>
+<section class="section js-reveal" id="timeline" aria-labelledby="timeline-title">
+<h2 class="ui header section__title" id="timeline-title">Таймлайны</h2>
+<p>Таймлайн — контейнер для твинов, который позволяет выстроить их в последовательность и управлять всей сценой как одним целым. Параметр позиции (<code>'-=0.2'</code>, <code>'&lt;'</code>, <code>1.5</code>) задаёт, когда стартует очередной твин.</p>
+<pre class="code"><code>const tl = gsap.timeline({ defaults: { duration: 0.6 } });
+
+tl.to('.a', { y: -50, rotation: 180, ease: 'back.out(2)' })
+  .to('.b', { scale: 1.6, ease: 'elastic.out(1, 0.4)' }, '-=0.2')  // на 0.2 с раньше
+  .to('.c', { x: -40, borderRadius: '50%' }, '&lt;')                  // одновременно с предыдущим
+  .to('.shape', { y: 0, rotation: 360, scale: 1, stagger: 0.1, ease: 'bounce.out' });
+
+tl.pause(); tl.reverse(); tl.progress(0.5); tl.timeScale(2);</code></pre>
+<div class="demo" data-demo="gsap-timeline">
+<h3 class="demo__title">Демо: управляемый таймлайн</h3>
+<div class="demo__stage gsap-stage">
+<div class="gsap-stage__shape gsap-stage__shape--a"></div>
+<div class="gsap-stage__shape gsap-stage__shape--circle gsap-stage__shape--b"></div>
+<div class="gsap-stage__shape gsap-stage__shape--warm gsap-stage__shape--c"></div>
+</div>
+<div class="demo__controls">
+<button class="ui violet button" type="button" data-tl="play"><i class="play icon" aria-hidden="true"></i>Play</button>
+<button class="ui button" type="button" data-tl="pause"><i class="pause icon" aria-hidden="true"></i>Pause</button>
+<button class="ui button" type="button" data-tl="reverse"><i class="undo icon" aria-hidden="true"></i>Reverse</button>
+<button class="ui button" type="button" data-tl="restart"><i class="redo icon" aria-hidden="true"></i>Restart</button>
+</div>
+<label class="visually-hidden" for="tl-progress">Прогресс таймлайна</label>
+<input class="demo__progress" id="tl-progress" type="range" min="0" max="100" value="0">
+<p class="demo__output" aria-live="polite"></p>
+</div>
+</section>
+<section class="section js-reveal" id="stagger" aria-labelledby="stagger-title">
+<h2 class="ui header section__title" id="stagger-title">Stagger: волна по группе элементов</h2>
+<p>Параметр <code>stagger</code> запускает анимацию элементов группы с задержкой. Для сеток можно указать размеры и точку отсчёта — волна пойдёт от центра, края или случайного элемента.</p>
+<pre class="code"><code>gsap.to('.cell', {
+  scale: 0.2,
+  stagger: { each: 0.05, grid: [5, 8], from: 'center' }
+});</code></pre>
+<div class="demo" data-demo="gsap-stagger">
+<div class="demo__stage"><div class="stagger-grid"></div></div>
+<div class="demo__controls">
+<button class="ui violet button" type="button" data-from="start">from: start</button>
+<button class="ui button" type="button" data-from="center">center</button>
+<button class="ui button" type="button" data-from="end">end</button>
+<button class="ui button" type="button" data-from="random">random</button>
+</div>
+</div>
+</section>
+<section class="section js-reveal" id="scrolltrigger" aria-labelledby="scrolltrigger-title">
+<h2 class="ui header section__title" id="scrolltrigger-title">ScrollTrigger</h2>
+<p>Плагин ScrollTrigger связывает анимацию с прокруткой: запускает её при входе элемента в экран или «прокручивает» вместе со страницей (<code>scrub</code>). Именно он отвечает за плавное появление блоков на этом сайте.</p>
+<pre class="code"><code>gsap.to('.shape', {
+  x: 120,
+  rotation: 360,
+  ease: 'none',
+  scrollTrigger: {
+    trigger: '.stage',
+    start: 'top 85%',    // верх триггера достиг 85% высоты окна
+    end: 'bottom 25%',
+    scrub: 0.6           // прогресс следует за скроллом со сглаживанием
+  }
+});</code></pre>
+<div class="demo" data-demo="scrolltrigger">
+<h3 class="demo__title">Прокрутите страницу — квадрат движется вместе со скроллом</h3>
+<div class="demo__stage gsap-stage"><div class="gsap-stage__shape"></div></div>
+</div>
+</section>
+<section class="section js-reveal" id="video" aria-labelledby="video-title">
+<h2 class="ui header section__title" id="video-title">Видеоурок: конфетти на GSAP</h2>
+<figure class="video">
+<div class="video__frame">
+<iframe src="https://rutube.ru/play/embed/dce57791422d94f47fa4c653c46fc43d" title="Видеоурок: Confetti Animation на JavaScript и GSAP" loading="lazy" allow="clipboard-write; autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+</div>
+<figcaption class="video__caption">Пошаговый разбор анимации конфетти с помощью GSAP 3 (RuTube)</figcaption>
+</figure>
+</section>
+<section class="section js-reveal" id="plugins" aria-labelledby="plugins-title">
+<h2 class="ui header section__title" id="plugins-title">Полезные плагины</h2>
+<div class="ui relaxed divided list">
+<div class="item"><i class="large arrows alternate vertical middle aligned icon" aria-hidden="true"></i><div class="content"><strong class="header">ScrollTrigger</strong><p class="description">Анимации, привязанные к прокрутке, закрепление секций (pin).</p></div></div>
+<div class="item"><i class="large clone outline middle aligned icon" aria-hidden="true"></i><div class="content"><strong class="header">Flip</strong><p class="description">Плавная анимация смены макета: фильтрация, сортировка, перенос между контейнерами.</p></div></div>
+<div class="item"><i class="large hand pointer outline middle aligned icon" aria-hidden="true"></i><div class="content"><strong class="header">Draggable + Inertia</strong><p class="description">Перетаскивание с инерцией, слайдеры и вращающиеся ручки.</p></div></div>
+<div class="item"><i class="large font middle aligned icon" aria-hidden="true"></i><div class="content"><strong class="header">SplitText</strong><p class="description">Разбивка текста на символы, слова и строки для эффектной типографики.</p></div></div>
+<div class="item"><i class="large pencil alternate middle aligned icon" aria-hidden="true"></i><div class="content"><strong class="header">MotionPath и MorphSVG</strong><p class="description">Движение по SVG-пути и плавная трансформация одной фигуры в другую.</p></div></div>
+</div>
+</section>
+</main>
+<aside class="sixteen wide mobile sixteen wide tablet five wide computer column page__aside" aria-label="Боковая панель">
+<div class="sidebar">
+<nav class="sidebar__block" aria-label="Содержание страницы">
+<h2 class="ui header sidebar__title"><i class="list ul icon" aria-hidden="true"></i><span class="content">На этой странице</span></h2>
+<ul class="ui list toc">
+<li class="item"><a href="#intro">Что такое GSAP</a></li>
+<li class="item"><a href="#install">Подключение</a></li>
+<li class="item"><a href="#tweens">Твины: to, from, fromTo, set</a></li>
+<li class="item"><a href="#timeline">Таймлайны</a></li>
+<li class="item"><a href="#stagger">Stagger: волна по группе элементов</a></li>
+<li class="item"><a href="#scrolltrigger">ScrollTrigger</a></li>
+<li class="item"><a href="#video">Видеоурок: конфетти на GSAP</a></li>
+<li class="item"><a href="#plugins">Полезные плагины</a></li>
+</ul>
+</nav>
+<section class="sidebar__block sidebar__block--promo">
+<h2 class="ui header sidebar__title"><i class="lightbulb outline icon" aria-hidden="true"></i><span class="content">Совет</span></h2>
+<p class="tip__text">Используйте gsap.matchMedia(), чтобы создавать разные анимации для мобильных и десктопов и автоматически отключать их при prefers-reduced-motion.</p>
+</section>
+<section class="sidebar__block">
+<h2 class="ui header sidebar__title"><i class="paper plane outline icon" aria-hidden="true"></i><span class="content">Рассылка</span></h2>
+<p>Раз в месяц — подборка свежих приёмов анимации и разборы демо.</p>
+<form class="ui form subscribe-form" action="#" method="post" novalidate>
+<div class="field">
+<label for="subscribe-gsap">E-mail</label>
+<input id="subscribe-gsap" type="email" name="email" placeholder="you@example.com" autocomplete="email">
+</div>
+<button class="ui fluid violet button" type="submit">Подписаться</button>
+<div class="ui success message"><p>Готово! Письмо с подтверждением уже летит к вам.</p></div>
+</form>
+</section>
+</div>
+</aside>
+</div>
+</div>
+<footer class="site-footer">
+<div class="ui container">
+<div class="site-footer__grid">
+<div>
+<h2 class="site-footer__title">Motion Lab</h2>
+<p>Учебный справочник по анимациям и переходам в вебе: CSS transitions, @keyframes, JavaScript-анимации и библиотека GSAP. Сверстан на CSS-фреймворке Semantic UI.</p>
+<div class="site-footer__social">
+<a class="ui circular icon inverted button" href="https://github.com/FAV3R/motion-lab" target="_blank" rel="noopener" aria-label="GitHub"><i class="github icon" aria-hidden="true"></i></a>
+<a class="ui circular icon inverted button" href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram"><i class="telegram plane icon" aria-hidden="true"></i></a>
+<a class="ui circular icon inverted button" href="https://vk.com/" target="_blank" rel="noopener" aria-label="ВКонтакте"><i class="vk icon" aria-hidden="true"></i></a>
+</div>
+</div>
+<nav aria-label="Разделы сайта">
+<h2 class="site-footer__title">Разделы</h2>
+<ul class="site-footer__list">
+<li><a href="transitions.html">Переходы</a></li>
+<li><a href="keyframes.html">Keyframes</a></li>
+<li><a href="javascript.html">JavaScript</a></li>
+<li><a href="gsap.html">GSAP</a></li>
+<li><a href="easing.html">Easing</a></li>
+<li><a href="performance.html">Скорость</a></li>
+<li><a href="comparison.html">Сравнение</a></li>
+<li><a href="gallery.html">Галерея</a></li>
+</ul>
+</nav>
+<div>
+<h2 class="site-footer__title">Документация</h2>
+<ul class="site-footer__list">
+<li><a href="https://developer.mozilla.org/ru/docs/Web/CSS/CSS_transitions" target="_blank" rel="noopener">MDN: CSS transitions</a></li>
+<li><a href="https://developer.mozilla.org/ru/docs/Web/CSS/CSS_animations" target="_blank" rel="noopener">MDN: CSS animations</a></li>
+<li><a href="https://gsap.com/docs/v3/" target="_blank" rel="noopener">GSAP Docs</a></li>
+<li><a href="https://semantic-ui.com/" target="_blank" rel="noopener">Semantic UI</a></li>
+</ul>
+</div>
+<div>
+<h2 class="site-footer__title">Контакты</h2>
+<address>
+<ul class="site-footer__list">
+<li><i class="envelope outline icon" aria-hidden="true"></i><a href="mailto:motionlab@example.com">motionlab@example.com</a></li>
+<li><i class="phone icon" aria-hidden="true"></i><a href="tel:+70000000000">+7 (000) 000-00-00</a></li>
+<li><i class="map marker alternate icon" aria-hidden="true"></i>Учебный проект, 2026</li>
+</ul>
+</address>
+</div>
+</div>
+<div class="site-footer__bottom">
+<p>&copy; 2026 Motion Lab. Автор: Гоглев Игорь Олегович, группа 335. Все иллюстрации созданы для проекта. Тексты распространяются по лицензии CC BY 4.0.</p>
+</div>
+</div>
+</footer>
+<button class="ui circular violet icon button to-top" type="button" aria-label="Наверх"><i class="arrow up icon" aria-hidden="true"></i></button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.5.0/semantic.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/main.min.js"></script>
+</body>
+</html>

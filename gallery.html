@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Галерея примеров — Motion Lab</title>
+<meta name="description" content="Галерея визуальных примеров анимаций с фильтрацией по технологиям и модальным окном.">
+<meta name="theme-color" content="#6435c9">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.5.0/semantic.min.css">
+<link rel="stylesheet" href="css/style.min.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+<div class="progress-bar" aria-hidden="true"></div>
+<header class="site-header">
+<div class="ui container site-header__inner">
+<a class="site-header__logo" href="index.html" aria-label="Motion Lab — на главную">
+<span class="site-header__logo-mark" aria-hidden="true"></span>
+<span class="site-header__logo-text">Motion Lab<small>анимации для веба</small></span>
+</a>
+<button class="ui icon button site-header__burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
+<i class="bars icon" aria-hidden="true"></i>
+</button>
+<nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+<div class="ui secondary menu site-nav__menu">
+<a class="item site-nav__link" href="index.html">Главная</a>
+<a class="item site-nav__link" href="transitions.html">Переходы</a>
+<a class="item site-nav__link" href="keyframes.html">Keyframes</a>
+<a class="item site-nav__link" href="javascript.html">JavaScript</a>
+<a class="item site-nav__link" href="gsap.html">GSAP</a>
+<a class="item site-nav__link" href="easing.html">Easing</a>
+<a class="item site-nav__link" href="performance.html">Скорость</a>
+<a class="item site-nav__link" href="comparison.html">Сравнение</a>
+<a class="active item site-nav__link" href="gallery.html" aria-current="page">Галерея</a>
+<a class="item site-nav__link" href="contacts.html">Контакты</a>
+</div>
+</nav>
+</div>
+</header>
+<div class="hero hero--page">
+<div class="hero__media">
+<picture>
+<source type="image/webp" srcset="img/orbit-480.webp 480w, img/orbit-800.webp 800w, img/orbit-1200.webp 1200w" sizes="100vw">
+<img src="img/orbit-800.jpg" srcset="img/orbit-480.jpg 480w, img/orbit-800.jpg 800w, img/orbit-1200.jpg 1200w" sizes="100vw" width="1200" height="800" alt="" fetchpriority="high" decoding="async">
+</picture>
+</div>
+<div class="ui container hero__content">
+<nav class="ui breadcrumb breadcrumb" aria-label="Хлебные крошки">
+<a class="section" href="index.html">Главная</a>
+<i class="right angle icon divider" aria-hidden="true"></i>
+<span class="active section">Галерея</span>
+</nav>
+<h1 class="ui header hero__title">Галерея примеров</h1>
+<p class="hero__lead">Визуальные иллюстрации приёмов анимации с фильтрами по технологии.</p>
+</div>
+</div>
+<div class="ui container page">
+<div class="ui grid page__layout">
+<main id="main" class="sixteen wide mobile sixteen wide tablet eleven wide computer column page__main">
+<section class="section js-reveal" id="examples" aria-labelledby="examples-title">
+<h2 class="ui header section__title" id="examples-title">Примеры анимаций</h2>
+<p>Коллекция иллюстраций к приёмам из справочника. Используйте фильтры в боковой панели: при переключении карточки появляются с помощью GSAP stagger. Нажмите на карточку, чтобы открыть описание в модальном окне Semantic UI.</p>
+<p>Показано примеров: <strong data-gallery-count>12</strong></p>
+<ul class="gallery">
+<li class="gallery__item" data-category="css">
+<button class="gallery__button" type="button" data-title="Морфинг формы" data-text="border-radius и background-color в одном переходе: квадрат превращается в круг." aria-label="Открыть пример: Морфинг формы">
+<picture>
+<source type="image/webp" srcset="img/transitions-480.webp 480w, img/transitions-800.webp 800w, img/transitions-1200.webp 1200w" sizes="(min-width: 1200px) 240px, (min-width: 992px) 200px, (min-width: 768px) 350px, calc(100vw - 32px)">
+<img src="img/transitions-800.jpg" srcset="img/transitions-480.jpg 480w, img/transitions-800.jpg 800w, img/transitions-1200.jpg 1200w" sizes="(min-width: 1200px) 240px, (min-width: 992px) 200px, (min-width: 768px) 350px, calc(100vw - 32px)" width="1200" height="800" alt="Морфинг формы — иллюстрация примера" title="Морфинг формы" data-full="img/transitions-1200.jpg" loading="lazy" decoding="async">
+</picture>
+<span class="gallery__caption"><strong>Морфинг формы</strong><span>CSS</span></span>
+</button>
+</li>
+<li class="gallery__item" data-category="css">
+<button class="gallery__button" type="button" data-title="Покадровый прыжок" data-text="Кадры @keyframes для анимации мяча с деформацией при приземлении." aria-label="Открыть пример: Покадровый прыжок">
+<picture>
+<source type="image/webp" srcset="img/keyframes-480.webp 480w, img/keyframes-800.webp 800w, img/keyframes-1200.webp 1200w" sizes="(min-width: 1200px) 240px, (min-width: 992px) 200px, (min-width: 768px) 350px, calc(100vw - 32px)">
+<img src="img/keyframes-800.jpg" srcset="img/keyframes-480.jpg 480w, img/keyframes-800.jpg 800w, img/keyframes-1200.jpg 1200w" sizes="(min-width: 1200px) 240px, (min-width: 992px) 200px, (min-width: 768px) 350px, calc(100vw - 32px)" width="1200" height="800" alt="Покадровый прыжок — иллюстрация примера" title="Покадровый прыжок" data-full="img/keyframes-1200.jpg" loading="lazy" decoding="async">
+</picture>
+<span class="gallery__caption"><strong>Покадровый прыжок</strong><span>CSS</span></span>
+</button>
+</li>
+<li class="gallery__item" data-category="css">
+<button class="gallery__button" type="button" data-title="Волна точек" data-text="Сетка точек с отрицательными animation-delay создаёт бегущую волну." aria-label="Открыть пример: Волна точек">
+<picture>
+<source type="image/webp" srcset="img/wave-480.webp 480w, img/wave-800.webp 800w, img/wave-1200.webp 1200w" sizes="(min-width: 1200px) 240px, (min-width: 992px) 200px, (min-width: 768px) 350px, calc(100vw - 32px)">
+<img src="img/wave-800.jpg" srcset="img/wave-480.jpg 480w, img/wave-800.jpg 800w, img/wave-1200.jpg 1200w" sizes="(min-width: 1200px) 240px, (min-width: 992px) 200px, (min-width: 768px) 350px, calc(100vw - 32px)" width="1200" height="800" alt="Волна точек — иллюстрация примера" title="Волна точек" data-full="img/wave-1200.jpg" loading="lazy" decoding="async">
+</picture>
+<span class="gallery__caption"><strong>Волна точек</strong><span>CSS</span></span>
+</button>
+</li>
+<li class="gallery__item" data-category="css">
+<button class="gallery__button" type="button" data-title="Спираль" data-text="Вращение и масштабирование, объединённые в одной бесконечной анимации." aria-label="Открыть пример: Спираль">
+<picture>
+<source type="image/webp" srcset="img/spiral-480.webp 480w, img/spiral-800.webp 800w, img/spiral-1200.webp 1200w" sizes="(min-width: 1200px) 240px, (min-width: 992px) 200px, (min-width: 768px) 350px, calc(100vw - 32px)">
+<img src="img/spiral-800.jpg" srcset="img/spiral-480.jpg 480w, img/spiral-800.jpg 800w, img/spiral-1200.jpg 1200w" sizes="(min-width: 1200px) 240px, (min-width: 992px) 200px, (min-width: 768px) 350px, calc(100vw - 32px)" width="1200" height="800" alt="Спираль — иллюстрация примера" title="Спираль" data-full="img/spiral-1200.jpg" loading="lazy" decoding="async">
+</picture>
+<span class="gallery__caption"><strong>Спираль</strong><span>CSS</span></span>
+</button>
+</li>
+<li class="gallery__item" data-category="js">
+<button class="gallery__button" type="button" data-title="Синусоиды на Canvas" data-text="Кривые, пересчитываемые в requestAnimationFrame на каждом кадре." aria-label="Открыть пример: Синусоиды на Canvas">
+<picture>
+<source type="image/webp" srcset="img/javascript-480.webp 480w, img/javascript-800.webp 800w, img/javascript-1200.webp 1200w" sizes="(min-width: 1200px) 240px, (min-width: 992px) 200px, (min-width: 768px) 350px, calc(100vw - 32px)">
+<img src="img/javascript-800.jpg" srcset="img/javascript-480.jpg 480w, img/javascript-800.jpg 800w, img/javascript-1200.jpg 1200w" sizes="(min-width: 1200px) 240px, (min-width: 992px) 200px, (min-width: 768px) 350px, calc(100vw - 32px)" width="1200" height="800" alt="Синусоиды на Canvas — иллюстрация примера" title="Синусоиды на Canvas" data-full="img/javascript-1200.jpg" loading="lazy" decoding="async">
+</picture>
+<span class="gallery__caption"><strong>Синусоиды на Canvas</strong><span>JavaScript</span></span>
+</button>
+</li>
+<li class="gallery__item" data-category="js">
+<button class="gallery__button" type="button" data-title="Физика отскока" data-text="Затухающие отскоки: скорость уменьшается с каждым касанием пола." aria-label="Открыть пример: Физика отскока">
+<picture>
+<source type="image/webp" srcset="img/bounce-480.webp 480w, img/bounce-800.webp 800w, img/bounce-1200.webp 1200w" sizes="(min-width: 1200px) 240px, (min-width: 992px) 200px, (min-width: 768px) 350px, calc(100vw - 32px)">
+<img src="img/bounce-800.jpg" srcset="img/bounce-480.jpg 480w, img/bounce-800.jpg 800w, img/bounce-1200.jpg 1200w" sizes="(min-width: 1200px) 240px, (min-width: 992px) 200px, (min-width: 768px) 350px, calc(100vw - 32px)" width="1200" height="800" alt="Физика отскока — иллюстрация примера" title="Физика отскока" data-full="img/bounce-1200.jpg" loading="lazy" decoding="async">
+</picture>
+<span class="gallery__caption"><strong>Физика отскока</strong><span>JavaScript</span></span>
+</button>
+</li>
+<li class="gallery__item" data-category="js">
+<button class="gallery__button" type="button" data-title="Слои композиции" data-text="Визуализация слоёв, которые браузер собирает на GPU." aria-label="Открыть пример: Слои композиции">
+<picture>
+<source type="image/webp" srcset="img/performance-480.webp 480w, img/performance-800.webp 800w, img/performance-1200.webp 1200w" sizes="(min-width: 1200px) 240px, (min-width: 992px) 200px, (min-width: 768px) 350px, calc(100vw - 32px)">
+<img src="img/performance-800.jpg" srcset="img/performance-480.jpg 480w, img/performance-800.jpg 800w, img/performance-1200.jpg 1200w" sizes="(min-width: 1200px) 240px, (min-width: 992px) 200px, (min-width: 768px) 350px, calc(100vw - 32px)" width="1200" height="800" alt="Слои композиции — иллюстрация примера" title="Слои композиции" data-full="img/performance-1200.jpg" loading="lazy" decoding="async">
+</picture>
+<span class="gallery__caption"><strong>Слои композиции</strong><span>JavaScript</span></span>
+</button>
+</li>
+<li class="gallery__item" data-category="js">
+<button class="gallery__button" type="button" data-title="Орбиты" data-text="Планеты движутся по эллипсам: координаты считаются через sin и cos." aria-label="Открыть пример: Орбиты">
+<picture>
+<source type="image/webp" srcset="img/orbit-480.webp 480w, img/orbit-800.webp 800w, img/orbit-1200.webp 1200w" sizes="(min-width: 1200px) 240px, (min-width: 992px) 200px, (min-width: 768px) 350px, calc(100vw - 32px)">
+<img src="img/orbit-800.jpg" srcset="img/orbit-480.jpg 480w, img/orbit-800.jpg 800w, img/orbit-1200.jpg 1200w" sizes="(min-width: 1200px) 240px, (min-width: 992px) 200px, (min-width: 768px) 350px, calc(100vw - 32px)" width="1200" height="800" alt="Орбиты — иллюстрация примера" title="Орбиты" data-full="img/orbit-1200.jpg" loading="lazy" decoding="async">
+</picture>
+<span class="gallery__caption"><strong>Орбиты</strong><span>JavaScript</span></span>
+</button>
+</li>
+<li class="gallery__item" data-category="gsap">
+<button class="gallery__button" type="button" data-title="Таймлайн" data-text="Последовательность твинов со сдвигом позиций в таймлайне GSAP." aria-label="Открыть пример: Таймлайн">
+<picture>
+<source type="image/webp" srcset="img/gsap-480.webp 480w, img/gsap-800.webp 800w, img/gsap-1200.webp 1200w" sizes="(min-width: 1200px) 240px, (min-width: 992px) 200px, (min-width: 768px) 350px, calc(100vw - 32px)">
+<img src="img/gsap-800.jpg" srcset="img/gsap-480.jpg 480w, img/gsap-800.jpg 800w, img/gsap-1200.jpg 1200w" sizes="(min-width: 1200px) 240px, (min-width: 992px) 200px, (min-width: 768px) 350px, calc(100vw - 32px)" width="1200" height="800" alt="Таймлайн — иллюстрация примера" title="Таймлайн" data-full="img/gsap-1200.jpg" loading="lazy" decoding="async">
+</picture>
+<span class="gallery__caption"><strong>Таймлайн</strong><span>GSAP</span></span>
+</button>
+</li>
+<li class="gallery__item" data-category="gsap">
+<button class="gallery__button" type="button" data-title="Кривые плавности" data-text="Сравнение power, back и elastic на одном графике." aria-label="Открыть пример: Кривые плавности">
+<picture>
+<source type="image/webp" srcset="img/easing-480.webp 480w, img/easing-800.webp 800w, img/easing-1200.webp 1200w" sizes="(min-width: 1200px) 240px, (min-width: 992px) 200px, (min-width: 768px) 350px, calc(100vw - 32px)">
+<img src="img/easing-800.jpg" srcset="img/easing-480.jpg 480w, img/easing-800.jpg 800w, img/easing-1200.jpg 1200w" sizes="(min-width: 1200px) 240px, (min-width: 992px) 200px, (min-width: 768px) 350px, calc(100vw - 32px)" width="1200" height="800" alt="Кривые плавности — иллюстрация примера" title="Кривые плавности" data-full="img/easing-1200.jpg" loading="lazy" decoding="async">
+</picture>
+<span class="gallery__caption"><strong>Кривые плавности</strong><span>GSAP</span></span>
+</button>
+</li>
+<li class="gallery__item" data-category="gsap">
+<button class="gallery__button" type="button" data-title="Траектория MotionPath" data-text="Объекты движутся вдоль кривой Безье с плагином MotionPathPlugin." aria-label="Открыть пример: Траектория MotionPath">
+<picture>
+<source type="image/webp" srcset="img/hero-480.webp 480w, img/hero-800.webp 800w, img/hero-1200.webp 1200w" sizes="(min-width: 1200px) 240px, (min-width: 992px) 200px, (min-width: 768px) 350px, calc(100vw - 32px)">
+<img src="img/hero-800.jpg" srcset="img/hero-480.jpg 480w, img/hero-800.jpg 800w, img/hero-1200.jpg 1200w" sizes="(min-width: 1200px) 240px, (min-width: 992px) 200px, (min-width: 768px) 350px, calc(100vw - 32px)" width="1200" height="800" alt="Траектория MotionPath — иллюстрация примера" title="Траектория MotionPath" data-full="img/hero-1200.jpg" loading="lazy" decoding="async">
+</picture>
+<span class="gallery__caption"><strong>Траектория MotionPath</strong><span>GSAP</span></span>
+</button>
+</li>
+<li class="gallery__item" data-category="gsap">
+<button class="gallery__button" type="button" data-title="Stagger-столбцы" data-text="Столбцы диаграммы вырастают по очереди с параметром stagger." aria-label="Открыть пример: Stagger-столбцы">
+<picture>
+<source type="image/webp" srcset="img/comparison-480.webp 480w, img/comparison-800.webp 800w, img/comparison-1200.webp 1200w" sizes="(min-width: 1200px) 240px, (min-width: 992px) 200px, (min-width: 768px) 350px, calc(100vw - 32px)">
+<img src="img/comparison-800.jpg" srcset="img/comparison-480.jpg 480w, img/comparison-800.jpg 800w, img/comparison-1200.jpg 1200w" sizes="(min-width: 1200px) 240px, (min-width: 992px) 200px, (min-width: 768px) 350px, calc(100vw - 32px)" width="1200" height="800" alt="Stagger-столбцы — иллюстрация примера" title="Stagger-столбцы" data-full="img/comparison-1200.jpg" loading="lazy" decoding="async">
+</picture>
+<span class="gallery__caption"><strong>Stagger-столбцы</strong><span>GSAP</span></span>
+</button>
+</li>
+</ul>
+</section>
+<section class="section js-reveal" id="about-images" aria-labelledby="about-images-title">
+<h2 class="ui header section__title" id="about-images-title">Об изображениях</h2>
+<p>Все иллюстрации созданы специально для проекта и подготовлены для веба: каждая существует в трёх размерах (480, 800 и 1200 пикселей по ширине) и двух форматах — WebP и JPEG. Элемент <code>&lt;picture&gt;</code> с атрибутами <code>srcset</code> и <code>sizes</code> позволяет браузеру загрузить самый лёгкий подходящий вариант, а <code>loading="lazy"</code> откладывает загрузку до момента, когда картинка приблизится к экрану.</p><pre class="code"><code>&lt;picture&gt;
+  &lt;source type="image/webp"
+          srcset="img/orbit-480.webp 480w, img/orbit-800.webp 800w, img/orbit-1200.webp 1200w"
+          sizes="(min-width: 992px) 240px, (min-width: 768px) 350px, 100vw"&gt;
+  &lt;img src="img/orbit-800.jpg" srcset="..." sizes="..." width="1200" height="800"
+       alt="Орбиты" loading="lazy" decoding="async"&gt;
+&lt;/picture&gt;</code></pre>
+</section>
+</main>
+<aside class="sixteen wide mobile sixteen wide tablet five wide computer column page__aside" aria-label="Боковая панель">
+<div class="sidebar">
+<section class="sidebar__block" aria-labelledby="filters-title">
+<h2 class="ui header sidebar__title" id="filters-title"><i class="filter icon" aria-hidden="true"></i><span class="content">Фильтры</span></h2>
+<div class="ui fluid vertical buttons">
+<button class="ui active violet basic button" type="button" data-filter="all" aria-pressed="true">Все примеры</button>
+<button class="ui violet basic button" type="button" data-filter="css" aria-pressed="false">CSS</button>
+<button class="ui violet basic button" type="button" data-filter="js" aria-pressed="false">JavaScript</button>
+<button class="ui violet basic button" type="button" data-filter="gsap" aria-pressed="false">GSAP</button>
+</div>
+</section>
+<section class="sidebar__block sidebar__block--promo">
+<h2 class="ui header sidebar__title"><i class="lightbulb outline icon" aria-hidden="true"></i><span class="content">Совет</span></h2>
+<p class="tip__text">Для анимации фильтрации без скачков макета попробуйте плагин GSAP Flip: он запоминает положение элементов до и после изменения и плавно их перемещает.</p>
+</section>
+<section class="sidebar__block">
+<h2 class="ui header sidebar__title"><i class="paper plane outline icon" aria-hidden="true"></i><span class="content">Рассылка</span></h2>
+<p>Раз в месяц — подборка свежих приёмов анимации и разборы демо.</p>
+<form class="ui form subscribe-form" action="#" method="post" novalidate>
+<div class="field">
+<label for="subscribe-gallery">E-mail</label>
+<input id="subscribe-gallery" type="email" name="email" placeholder="you@example.com" autocomplete="email">
+</div>
+<button class="ui fluid violet button" type="submit">Подписаться</button>
+<div class="ui success message"><p>Готово! Письмо с подтверждением уже летит к вам.</p></div>
+</form>
+</section>
+</div>
+</aside>
+</div>
+</div>
+<footer class="site-footer">
+<div class="ui container">
+<div class="site-footer__grid">
+<div>
+<h2 class="site-footer__title">Motion Lab</h2>
+<p>Учебный справочник по анимациям и переходам в вебе: CSS transitions, @keyframes, JavaScript-анимации и библиотека GSAP. Сверстан на CSS-фреймворке Semantic UI.</p>
+<div class="site-footer__social">
+<a class="ui circular icon inverted button" href="https://github.com/FAV3R/motion-lab" target="_blank" rel="noopener" aria-label="GitHub"><i class="github icon" aria-hidden="true"></i></a>
+<a class="ui circular icon inverted button" href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram"><i class="telegram plane icon" aria-hidden="true"></i></a>
+<a class="ui circular icon inverted button" href="https://vk.com/" target="_blank" rel="noopener" aria-label="ВКонтакте"><i class="vk icon" aria-hidden="true"></i></a>
+</div>
+</div>
+<nav aria-label="Разделы сайта">
+<h2 class="site-footer__title">Разделы</h2>
+<ul class="site-footer__list">
+<li><a href="transitions.html">Переходы</a></li>
+<li><a href="keyframes.html">Keyframes</a></li>
+<li><a href="javascript.html">JavaScript</a></li>
+<li><a href="gsap.html">GSAP</a></li>
+<li><a href="easing.html">Easing</a></li>
+<li><a href="performance.html">Скорость</a></li>
+<li><a href="comparison.html">Сравнение</a></li>
+<li><a href="gallery.html">Галерея</a></li>
+</ul>
+</nav>
+<div>
+<h2 class="site-footer__title">Документация</h2>
+<ul class="site-footer__list">
+<li><a href="https://developer.mozilla.org/ru/docs/Web/CSS/CSS_transitions" target="_blank" rel="noopener">MDN: CSS transitions</a></li>
+<li><a href="https://developer.mozilla.org/ru/docs/Web/CSS/CSS_animations" target="_blank" rel="noopener">MDN: CSS animations</a></li>
+<li><a href="https://gsap.com/docs/v3/" target="_blank" rel="noopener">GSAP Docs</a></li>
+<li><a href="https://semantic-ui.com/" target="_blank" rel="noopener">Semantic UI</a></li>
+</ul>
+</div>
+<div>
+<h2 class="site-footer__title">Контакты</h2>
+<address>
+<ul class="site-footer__list">
+<li><i class="envelope outline icon" aria-hidden="true"></i><a href="mailto:motionlab@example.com">motionlab@example.com</a></li>
+<li><i class="phone icon" aria-hidden="true"></i><a href="tel:+70000000000">+7 (000) 000-00-00</a></li>
+<li><i class="map marker alternate icon" aria-hidden="true"></i>Учебный проект, 2026</li>
+</ul>
+</address>
+</div>
+</div>
+<div class="site-footer__bottom">
+<p>&copy; 2026 Motion Lab. Автор: Гоглев Игорь Олегович, группа 335. Все иллюстрации созданы для проекта. Тексты распространяются по лицензии CC BY 4.0.</p>
+</div>
+</div>
+</footer>
+<button class="ui circular violet icon button to-top" type="button" aria-label="Наверх"><i class="arrow up icon" aria-hidden="true"></i></button>
+<div class="ui small modal gallery-modal">
+<i class="close icon" aria-hidden="true"></i>
+<div class="header">Пример</div>
+<div class="content">
+<img class="gallery-modal__image" src="img/orbit-800.jpg" width="1200" height="800" alt="">
+<p class="gallery-modal__text"></p>
+</div>
+<div class="actions">
+<button class="ui violet deny button" type="button">Закрыть</button>
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.5.0/semantic.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/main.min.js"></script>
+</body>
+</html>
