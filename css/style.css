@@ -5,6 +5,7 @@
   --second-color: #00b5ad;
   --text-color: #333333;
   --bg-color: #f4f4f8;
+  --dark-color: #1b1c1d;
 }
 
 body {
@@ -22,7 +23,7 @@ img {
 /* ---------- Шапка ---------- */
 
 .site-header {
-  background-color: var(--main-color);
+  background-color: var(--dark-color);
   padding: 10px 0;
 }
 
@@ -62,6 +63,11 @@ img {
 
 .site-header__menu.ui.menu .item {
   align-self: stretch;
+}
+
+.site-header__menu.ui.secondary.inverted.menu a.active.item,
+.site-header__menu.ui.secondary.inverted.menu a.active.item:hover {
+  background-color: var(--main-color);
 }
 
 /* ---------- Контент ---------- */
