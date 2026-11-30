@@ -106,7 +106,7 @@ $(function () {
     event.preventDefault();
     var $modal = $('.gallery-modal');
     $modal.find('.header').text($(this).data('title'));
-    $modal.find('img').attr('src', $(this).attr('href')).attr('alt', $(this).data('title'));
+    $modal.find('img').attr('src', $(this).attr('href')).attr({ alt: $(this).data('title'), title: $(this).data('title') });
     $modal.modal('show');
   });
 
